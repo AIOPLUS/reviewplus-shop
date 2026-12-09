@@ -14,8 +14,6 @@ export type EventName =
   | 'demo_later'
   | 'demo_ingepland'
   | 'betaling_gestart'
-  | 'label_klik'
-  | 'labels_geopend'
   | 'reviewteller_keuze'
   | 'reviewteller_demo'
   | 'reviewteller_eigen'

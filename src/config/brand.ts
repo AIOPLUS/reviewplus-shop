@@ -1,6 +1,5 @@
 /**
  * Merkgegevens van Review Plus. Eén bron voor header, footer, schema en e-mails.
- * Later kunnen View Plus, Website Plus en Tab Plus (AIO PLUS) hier een eigen entry krijgen.
  */
 export const brand = {
   name: 'Review Plus',
