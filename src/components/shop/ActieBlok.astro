@@ -1,25 +1,25 @@
 ---
 /**
  * Opening van de voorpagina: de actie op Review Plus Online (t/m 31-12-2026 "Decemberactie", daarna "Starterskorting").
- * Actie-uiterlijk (wens Jordan 10-12-2026, "zoals Black Friday"): donkere achtergrond, ons logoblauw als accent,
+ * Actie-uiterlijk (wens Jordan 10-12-2026, "zoals Black Friday"): lichte achtergrond, ons logoblauw als accent,
  * een groot -50%-label en een DEAL-sticker op elke prijskaart.
  */
 import { actie, actiePlannen } from '@/config/actie';
 import { brand } from '@/config/brand';
 ---
-<section class="relative overflow-hidden bg-ink text-white" aria-labelledby="actie-titel">
-  <!-- Zachte blauwe gloed achter de titel -->
-  <div class="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-logo/35 blur-[120px]" aria-hidden="true"></div>
+<section class="grid-bg relative overflow-hidden" aria-labelledby="actie-titel">
+  <!-- Zachte blauwe gloed achter de titel (lichte achtergrond, wens Jordan 10-12-2026) -->
+  <div class="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand-200/50 blur-[120px]" aria-hidden="true"></div>
 
   <div class="container-rp relative grid gap-12 py-16 md:py-24">
     <div class="grid justify-items-center gap-6 text-center">
-      <p class="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium tracking-wide">
+      <p class="inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-sm font-medium tracking-wide text-brand-600">
         <span class="size-2 rounded-full bg-logo shadow-[0_0_12px_#1818ff]" aria-hidden="true"></span>
         <span data-actie-december>{actie.naamDecember} · t/m 31 december</span><span data-actie-daarna hidden>{actie.naamDaarna}</span>
       </p>
 
       <div class="relative">
-        <h1 id="actie-titel" class="max-w-3xl text-4xl font-semibold leading-[1.1] text-white md:text-6xl">
+        <h1 id="actie-titel" class="max-w-3xl text-4xl font-semibold leading-[1.1] text-brand-600 md:text-6xl">
           {actie.korting} korting op Review Plus Online
         </h1>
         <span
@@ -29,19 +29,19 @@ import { brand } from '@/config/brand';
       </div>
       <span class="grid size-20 -rotate-6 place-items-center rounded-full bg-logo text-2xl font-bold text-white shadow-[0_0_30px_rgba(24,24,255,.6)] md:hidden" aria-hidden="true">-50%</span>
 
-      <p class="max-w-2xl text-lg leading-relaxed text-white/80">
+      <p class="max-w-2xl text-lg leading-relaxed text-ink-soft">
         Verzamel automatisch meer reviews, reageer met hulp van AI en zie al je reviewplatformen in één dashboard. Betaal je per
         jaar, dan betaal je de helft per maand. Inclusief een gratis welkomstpakket met NFC-kaarten en totems.
       </p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href={brand.demoBookingUrl} class="btn btn-lg bg-logo text-white shadow-[0_0_30px_rgba(24,24,255,.55)] hover:bg-brand-500" data-track="demo_klik" data-track-plek="actie">Plan een demo</a>
-        <a href={`${brand.mainSiteUrl}/plans`} class="btn btn-lg border-white/40 text-white hover:bg-white/10" data-track="actie_klik" data-track-plek="hero">Bekijk de plannen</a>
+        <a href={`${brand.mainSiteUrl}/plans`} class="btn btn-secondary btn-lg" data-track="actie_klik" data-track-plek="hero">Bekijk de plannen</a>
       </div>
     </div>
 
     <ul class="grid gap-6 md:grid-cols-3">
       {actiePlannen.map((p) => (
-        <li class:list={['relative grid gap-3 rounded-[var(--radius-panel)] bg-white p-6 pt-8 text-ink', p.uitgelicht ? 'ring-4 ring-logo shadow-[0_0_40px_rgba(24,24,255,.45)]' : '']}>
+        <li class:list={['relative grid gap-3 rounded-[var(--radius-panel)] border bg-white p-6 pt-8 text-ink', p.uitgelicht ? 'border-transparent ring-4 ring-logo shadow-[0_0_40px_rgba(24,24,255,.3)]' : 'border-brand-200']}>
           <span class="absolute -top-3 right-5 rotate-3 rounded-full bg-logo px-3 py-1 text-xs font-bold tracking-[0.15em] text-white shadow-md">DEAL</span>
           <p class="flex items-center gap-2 text-sm font-medium text-brand-600">
             {p.looptijd}
