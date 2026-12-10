@@ -46,6 +46,22 @@ export function toPublic(p: Product): PublicProduct {
   };
 }
 
+/**
+ * Losse verkoop van NFC-kaarten en totems (sinds 10-12-2026): ook onder `offerte_producten` in /products.json, met één
+ * variant `stuk`. De Make-route Pre-order zoekt de prijs op slug en variant (zie docs/BESTELLEN.md).
+ */
+export function bestelPubliek(p: Product) {
+  return {
+    slug: p.slug,
+    naam: p.naam,
+    status: p.status,
+    bestellen: 'direct' as const,
+    eenheid: p.extraEenheid,
+    max: p.maxExtra,
+    varianten: [{ id: 'stuk', label: `per ${p.extraEenheid}`, prijs: p.prijs > 0 ? p.prijs : null }],
+  };
+}
+
 /** Specs zonder TODO-waarden (die tonen we niet op de site). */
 export function visibleSpecs(p: Product): { label: string; value: string }[] {
   const rows = [

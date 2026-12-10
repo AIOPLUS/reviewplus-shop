@@ -11,7 +11,7 @@ module.exports = {
         'http://localhost/index.html',
         'http://localhost/nfc-kaartenset.html',
         'http://localhost/live-reviewteller.html',
-        'http://localhost/aanvragen.html',
+        'http://localhost/nfc-totem.html', // /aanvragen staat sinds 10-12-2026 op noindex (actie voorbij) en telt niet meer mee
         'http://localhost/voor/horeca.html',
       ],
       numberOfRuns: 1,

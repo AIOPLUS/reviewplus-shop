@@ -1,8 +1,4 @@
 /** Algemene shop-teksten die op meerdere pagina's terugkomen. */
-import { ACTIE } from './site';
-
-const actieEinde = new Date(`${ACTIE.eindDatum}T12:00:00`).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-const actieMax = ACTIE.maxSets.toLocaleString('nl-NL');
 
 /**
  * Social proof. Alleen echte, geverifieerde gegevens.
@@ -18,50 +14,34 @@ export const socialProof = {
   testimonials: [] as { quote: string; naam: string; bedrijf: string; plaats: string }[],
 };
 
+/**
+ * FAQ van de voorpagina (sinds 10-12-2026: de decemberactie op Review Plus Online, daarna "Starterskorting").
+ * De gratis NFC-actie is op 1-12-2026 verlopen. Prijzen gelijk houden met src/config/actie.ts.
+ */
 export const shopFaq = [
   {
-    vraag: 'Wat kost de NFC-kaartenset?',
+    vraag: 'Hoeveel korting krijg ik?',
     antwoord:
-      'Niets. Bedrijven in Nederland en België met een KvK- of KBO-nummer ontvangen één set van drie NFC-reviewkaarten gratis. Ook de verzending is gratis.',
+      'Betaal je Review Plus Online per jaar, dan krijg je 50% korting: € 39,95 per maand bij 1 jaar, € 34,95 bij 2 jaar en € 29,95 bij 3 jaar. Betaal je per kwartaal, dan is het € 79,95, € 69,95 of € 59,95 per maand. Alle prijzen zijn exclusief btw.',
   },
   {
-    vraag: 'Hoe lang loopt de actie?',
+    vraag: 'Wat krijg ik met Review Plus Online?',
     antwoord:
-      `We geven maximaal ${actieMax} gratis kaartensets weg. De actie loopt tot en met ${actieEinde}, of tot alle sets vergeven zijn. De teller op de site laat zien hoeveel sets er nog beschikbaar zijn.`,
+      'Je verzamelt automatisch reviews, reageert op reviews met hulp van AI en ziet alle reviewplatformen in één dashboard. Bij elk abonnement krijg je gratis NFC-reviewkaarten en NFC-totems: 5 kaarten en 3 totems bij 1 jaar, 10 kaarten en 5 totems bij 2 jaar, 15 kaarten en 7 totems bij 3 jaar.',
   },
   {
-    vraag: 'Hoe krijg ik de NFC-totem gratis?',
+    vraag: 'Hoe begin ik?',
     antwoord:
-      'Kies bij je aanvraag voor de totem en plan daarna een korte, vrijblijvende demo van Review Plus in. Na je demo versturen we de totem gratis.',
+      'Plan een vrijblijvende demo van 30 minuten via Google Meet op reviewplus.io/demo. Je kiest zelf een dag en tijd. In de demo laten we zien hoe Review Plus werkt voor jouw bedrijf.',
   },
   {
-    vraag: 'Zit ik ergens aan vast?',
+    vraag: 'Kan ik NFC-kaarten of totems los kopen?',
     antwoord:
-      'Nee. De kaarten en de totem zijn van jou. We nemen contact met je op over je aanvraag en over Review Plus Online, maar een abonnement is nooit verplicht.',
-  },
-  {
-    vraag: 'Waarom vragen jullie mijn KvK- of KBO-nummer?',
-    antwoord:
-      'De actie is alleen voor bedrijven, en per bedrijf is er één gratis set en één gratis totem. Met je bedrijfsnummer houden we dat eerlijk.',
-  },
-  {
-    vraag: 'Kan ik meer kaarten of totems bestellen?',
-    antwoord:
-      "Ja. Extra kaarten en totems voeg je toe in dezelfde aanvraag. Je betaalt alleen voor de extra's, met iDEAL, Bancontact of creditcard.",
-  },
-  {
-    vraag: 'Kunnen de kaarten in onze eigen huisstijl?',
-    antwoord:
-      'De NFC-kaarten en de totem zijn alleen verkrijgbaar in het standaard Review Plus-ontwerp. Wel maken we als betaald maatwerk QR-reviewkaarten met jouw logo, kleuren en tekst. Die vallen meer op en geven je resultaten een extra boost. Geef bij je aanvraag aan dat je interesse hebt, dan sturen we je een voorstel.',
-    // TODO: Jordan vult prijzen/pakketten voor maatwerk in zodra die vastliggen.
+      'Ja. Een NFC-reviewkaart kost € 9,95 en een NFC-totem € 24,95, exclusief btw. Je betaalt direct via iDEAL, Bancontact of creditcard, de verzending naar Nederland en België is gratis en we versturen binnen 1 tot 3 werkdagen.',
   },
   {
     vraag: 'Wat is de live reviewteller?',
     antwoord:
       'Een houten teller met mechanische klapcijfers die het logo van je reviewplatform, je gemiddelde score en je aantal reviews laat zien. Er is een versie voor Google, Trustpilot, Tripadvisor, Booking.com, Airbnb en Yelp, met 5 of 7 cijfers. Nu te pre-orderen vanaf € 499 excl. btw.',
-  },
-  {
-    vraag: 'Hoe snel worden de kaarten verstuurd?',
-    antwoord: 'We versturen je kaartenset zo snel mogelijk na je aanvraag, los van je demo.', // TODO: Jordan vult levertijd in
   },
 ];

@@ -1,16 +1,15 @@
 ---
-import VoorraadTeller from '@/components/shop/VoorraadTeller.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProductVisual from '@/components/shop/ProductVisual.astro';
 import PriceTag from '@/components/shop/PriceTag.astro';
 import Faq from '@/components/shop/Faq.astro';
 import CtaBand from '@/components/shop/CtaBand.astro';
-import TotemPromo from '@/components/shop/TotemPromo.astro';
+import BestelForm from '@/components/shop/BestelForm.astro';
 import { getProducts, visibleSpecs, type Product } from '@/lib/catalog';
+import { brand } from '@/config/brand';
+import { LEVERTIJD } from '@/config/bestellen';
 import { breadcrumbSchema, faqSchema, productSchema } from '@/lib/schema';
-import { formatPrice } from '@/lib/format';
 import { absoluteUrl, url } from '@/lib/url';
-import { FEATURES, PRICE_NOTE } from '@/config/site';
 import { render, getEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -22,14 +21,14 @@ interface Props {
   product: Product;
   all: Product[];
 }
-const { product: p, all } = Astro.props;
+const { product: p } = Astro.props;
 const entry = await getEntry('products', p.slug);
 const { Content } = entry ? await render(entry) : { Content: null };
-const isTotem = p.gratisVoorwaarde === 'bij-demo';
-const totem = all.find((x) => x.type === 'totem');
+const isTotem = p.type === 'totem';
 const specs = visibleSpecs(p);
 const ogImage = `/og/${p.slug}.png`;
-const title = `${p.naam}: ${isTotem ? 'gratis bij je demo' : 'gratis aanvragen'} | Review Plus`;
+// Sinds 10-12-2026 los te koop (de gratis actie is op 1-12-2026 verlopen).
+const title = `${p.naam} bestellen | Review Plus`;
 ---
 <BaseLayout
   title={title}
@@ -74,34 +73,16 @@ const title = `${p.naam}: ${isTotem ? 'gratis bij je demo' : 'gratis aanvragen'}
 
     <div class="grid content-start gap-6">
       <div class="flex flex-wrap gap-2">
-        <p class="chip">{isTotem ? 'Gratis bij het inplannen van een demo' : 'Altijd gratis, 1 set per bedrijf'}</p>
+        <p class="chip">Op voorraad · levering in {LEVERTIJD}</p>
       </div>
       <h1 class="text-4xl md:text-5xl">{p.naam}</h1>
       <p class="text-lg leading-relaxed text-ink-soft">{p.samenvatting}</p>
       <PriceTag product={p} size="lg" />
-      {p.type === 'kaartenset' && <VoorraadTeller class="max-w-md" />}
 
       <div class="flex flex-wrap gap-3">
-        <a href={url('/aanvragen')} class="btn btn-primary btn-lg">{isTotem ? 'Vraag aan en plan je demo' : 'Vraag gratis aan'}</a>
+        <a href="#bestellen" class="btn btn-primary btn-lg">Bestellen</a>
+        <a href={brand.demoBookingUrl} class="btn btn-secondary btn-lg" data-track="demo_klik" data-track-plek="product">Plan een demo</a>
       </div>
-
-      {FEATURES.paidExtras && p.prijsExtra > 0 && (
-        <form class="card grid gap-3 p-5 !shadow-none" data-extras-form data-slug={p.slug} data-max={p.maxExtra} data-next={url('/aanvragen')}>
-          <label for={`extra-${p.slug}`} class="font-medium">
-            Meer nodig? Extra {p.extraEenheid === 'kaart' ? 'kaarten' : 'totems'} à {formatPrice(p.prijsExtra)} per stuk
-            <span class="block text-sm font-normal text-muted">Bovenop je gratis {isTotem ? 'totem' : 'set'} · {PRICE_NOTE} · betalen met iDEAL, Bancontact of creditcard</span>
-          </label>
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center rounded-full border border-line-strong">
-              <button type="button" class="size-11 rounded-full text-xl text-brand-600 hover:bg-brand-100" data-step="-1" aria-label="Eén minder">−</button>
-              <input id={`extra-${p.slug}`} name="qty" type="number" inputmode="numeric" min="0" max={p.maxExtra} value="0" class="w-14 border-0 bg-transparent text-center text-lg [appearance:textfield] focus:outline-none" />
-              <button type="button" class="size-11 rounded-full text-xl text-brand-600 hover:bg-brand-100" data-step="1" aria-label="Eén meer">+</button>
-            </div>
-            <button type="submit" class="btn btn-secondary">Toevoegen aan aanvraag</button>
-          </div>
-          <p class="hint" data-extras-status aria-live="polite"></p>
-        </form>
-      )}
 
       <ul class="grid gap-2">
         {p.voordelen.map((v) => (
@@ -136,13 +117,18 @@ const title = `${p.naam}: ${isTotem ? 'gratis bij je demo' : 'gratis aanvragen'}
     )}
   </section>
 
-  {!isTotem && totem && <TotemPromo totem={totem} />}
+  <div class="container-rp py-8"><BestelForm product={p} /></div>
+
   <Faq items={p.faq} />
-  <CtaBand />
+  <CtaBand
+    title="Meer reviews met Review Plus Online"
+    text="Bij elk abonnement krijg je een gratis welkomstpakket met NFC-kaarten en totems. Plan een demo van 30 minuten."
+    href={brand.demoBookingUrl}
+    label="Plan een demo"
+  />
 
   <script>
     import { track } from '@/lib/client/analytics';
-    import { getCart, setExtra } from '@/lib/client/cart';
 
     document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
       const thumbs = g.querySelectorAll<HTMLButtonElement>('[data-thumb]');
@@ -157,25 +143,5 @@ const title = `${p.naam}: ${isTotem ? 'gratis bij je demo' : 'gratis aanvragen'}
     const view = document.querySelector<HTMLElement>('[data-product-view]');
     if (view) track('product_view', { product: view.dataset.productView ?? '' });
 
-    document.querySelectorAll<HTMLFormElement>('form[data-extras-form]').forEach((form) => {
-      const slug = form.dataset.slug!;
-      const max = Number(form.dataset.max) || 50;
-      const input = form.querySelector<HTMLInputElement>('input[name=qty]')!;
-      const status = form.querySelector<HTMLElement>('[data-extras-status]')!;
-      input.value = String(getCart().extras[slug] ?? 0);
-      form.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-        b.addEventListener('click', () => {
-          input.value = String(Math.max(0, Math.min(max, (Number(input.value) || 0) + Number(b.dataset.step))));
-        }),
-      );
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const cart = setExtra(slug, Number(input.value), max);
-        const n = cart.extras[slug] ?? 0;
-        status.innerHTML = n
-          ? `${n} extra toegevoegd aan je aanvraag. <a class="text-brand-600 underline" href="${form.dataset.next}">Ga naar aanvragen</a>`
-          : 'Geen extra\'s in je aanvraag.';
-      });
-    });
   </script>
 </BaseLayout>

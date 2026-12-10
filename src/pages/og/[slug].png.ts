@@ -24,15 +24,15 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const set = products.find((p) => p.type === 'kaartenset');
   const setImage = set?.afbeeldingen[0] ?? '';
   const paths: { params: { slug: string }; props: Og }[] = [
-    { params: { slug: 'shop' }, props: { title: 'Gratis NFC-reviewkaarten voor jouw bedrijf', sub: 'Gratis verzonden in Nederland en België', badge: 'Review Plus Shop', image: setImage } },
+    { params: { slug: 'shop' }, props: { title: '50% korting op Review Plus Online', sub: 'NFC-reviewkaarten, totems en de live reviewteller · NL & BE', badge: 'Review Plus Shop', image: setImage } },
   ];
   for (const p of products) {
     paths.push({
       params: { slug: p.slug },
       props: {
         title: p.naam,
-        sub: `t.w.v. ${formatPrice(p.normalePrijs)}, ${p.gratisVoorwaarde === 'bij-demo' ? 'nu gratis bij je demo' : 'nu gratis'}`,
-        badge: 'Gratis',
+        sub: `${formatPrice(p.prijs)} per ${p.extraEenheid} excl. btw · gratis verzonden in NL & BE`,
+        badge: 'Op voorraad',
         image: p.afbeeldingen[0] ?? '',
       },
     });

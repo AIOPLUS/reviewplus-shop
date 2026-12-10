@@ -67,6 +67,23 @@ http
       const errors = validate(p);
       console.log(`\n[${new Date().toLocaleTimeString()}] ${p.request_type} ${p.lead_ref ?? ''} ${errors.length ? 'FOUTEN: ' + errors.join(', ') : 'OK'}`);
       console.log(JSON.stringify(p, null, 2));
+      // Pre-order reviewteller en losse bestelling NFC-kaarten/totems (sinds 10-12-2026): zoals Make-route Pre-order.
+      if (p.request_type === 'preorder') {
+        const prijs = PRICES[p.product?.slug] ?? (p.product?.variant === '7-cijfers' ? 699 : 499);
+        const aantal = Number(p.product?.aantal) || 1;
+        const verlegd = p.bedrijf?.land === 'BE' && /^BE[01][0-9]{9}$/.test(p.bedrijf?.btw_nummer ?? '');
+        const id = Math.random().toString(36).slice(2, 10);
+        const terug = p.pagina.split('?')[0];
+        const anker = p.product?.slug === 'live-reviewteller' ? '#preorder' : '#bestellen';
+        payments.set(id, {
+          amount: Math.round(prijs * aantal * (verlegd ? 100 : 121)) / 100,
+          ref: p.lead_ref,
+          paid: `${terug}?status=betaald&ref=${p.lead_ref}${anker}`,
+          cancel: `${terug}?status=geannuleerd&ref=${p.lead_ref}${anker}`,
+        });
+        res.writeHead(200, { ...cors, 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: true, checkoutUrl: `http://localhost:${PORT}/mollie/${id}` }));
+      }
       if (url.searchParams.get('fail')) {
         res.writeHead(500, cors);
         return res.end('fout');

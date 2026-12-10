@@ -22,7 +22,10 @@ const label = p.gratisVoorwaarde === 'bij-demo' ? 'nu gratis bij je demo' : 'nu 
         </span>
       </>
     ) : (
-      <span class="font-semibold">{formatPrice(p.prijs)}</span>
+      <>
+        <span class="font-semibold">{formatPrice(p.prijs)}</span>
+        <span class="text-[.8em] text-muted">per {p.extraEenheid}, {PRICE_NOTE}</span>
+      </>
     )}
   </p>
   <p class="text-sm text-muted">Gratis verzonden in Nederland en België</p>

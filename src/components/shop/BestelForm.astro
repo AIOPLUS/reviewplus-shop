@@ -1,0 +1,344 @@
+---
+/**
+ * Bestellen van losse NFC-kaarten of totems, direct betalen via Mollie (sinds 10-12-2026). Verstuurt `request_type: preorder`
+ * met `product.slug` = nfc-kaartenset of nfc-totem en `product.variant` = stuk naar de Make-webhook (route "Pre-order", zie
+ * docs/BESTELLEN.md). Make rekent het bedrag zelf opnieuw uit uit /products.json en antwoordt met `checkoutUrl`. Na betalen of
+ * annuleren komt de klant terug op de productpagina (?status=betaald of ?status=geannuleerd, #bestellen).
+ */
+import { LEAD } from '@/config/site';
+import { brand } from '@/config/brand';
+import { BESTELVOORWAARDEN_VERSIE, LEVERTIJD } from '@/config/bestellen';
+import { url } from '@/lib/url';
+import type { Product } from '@/lib/catalog';
+
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+const meervoud = p.extraEenheid === 'kaart' ? 'kaarten' : 'totems';
+const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+---
+<section id="bestellen" class="scroll-mt-24" aria-labelledby="bestellen-titel">
+  <div class="card mb-4 hidden p-5" data-bestel-status="betaald" tabindex="-1">
+    <h2 class="text-xl">Bedankt, je bestelling is betaald</h2>
+    <p class="mt-1 text-ink-soft">Je krijgt een bevestiging per e-mail. We versturen je {meervoud} binnen {LEVERTIJD}.</p>
+  </div>
+  <div class="card mb-4 hidden p-5" data-bestel-status="geannuleerd" tabindex="-1">
+    <h2 class="text-xl">De betaling is niet gelukt of geannuleerd</h2>
+    <p class="mt-1 text-ink-soft">Je bestelling is nog niet geplaatst. Probeer het hieronder opnieuw, of mail ons via {brand.email}.</p>
+  </div>
+
+  <form
+    class="card grid gap-6 p-5 md:p-8"
+    data-bestel
+    data-slug={p.slug}
+    data-naam={p.naam}
+    data-eenheid={p.extraEenheid}
+    data-meervoud={meervoud}
+    data-prijs={p.prijs}
+    data-max={p.maxExtra}
+    data-webhook={LEAD.webhookUrl}
+    data-turnstile={LEAD.turnstileSiteKey}
+    data-fallback-email={LEAD.fallbackEmail}
+    data-versie={BESTELVOORWAARDEN_VERSIE}
+    novalidate
+  >
+    <div>
+      <p class="chip w-fit">Op voorraad · levering in {LEVERTIJD}</p>
+      <h2 id="bestellen-titel" class="mt-3 text-2xl md:text-3xl">Bestel {meervoud}</h2>
+      <p class="mt-2 text-ink-soft">
+        {euro(p.prijs)} per {p.extraEenheid}, excl. btw. Je betaalt direct via iDEAL, Bancontact of creditcard. Verzending naar
+        Nederland en België is gratis.
+      </p>
+    </div>
+
+    <fieldset class="grid gap-4 sm:grid-cols-3">
+      <legend class="mb-2 text-lg font-medium">Je bestelling</legend>
+      <div class="field">
+        <label for="bs-aantal">Aantal {meervoud}</label>
+        <input id="bs-aantal" name="aantal" type="number" min="1" max={p.maxExtra} value="1" inputmode="numeric" class="input" aria-describedby="bs-aantal-msg" />
+        <p id="bs-aantal-msg" class="error" data-msg></p>
+      </div>
+      <div class="field sm:col-span-2">
+        <label for="bs-reviewlink">Link naar je reviewpagina <span class="font-normal text-muted">(optioneel)</span></label>
+        <input id="bs-reviewlink" name="reviewlink" type="url" class="input" autocomplete="url" placeholder="https://g.page/r/…" aria-describedby="bs-reviewlink-msg" />
+        <p id="bs-reviewlink-msg" class="hint">Bijvoorbeeld je Google Bedrijfsprofiel. Weet je hem niet? Dan nemen we contact met je op.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="grid gap-4 sm:grid-cols-2">
+      <legend class="mb-2 text-lg font-medium">Bedrijf</legend>
+      <div class="field sm:col-span-2">
+        <label for="bs-bedrijf">Bedrijfsnaam <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-bedrijf" name="bedrijf" class="input" autocomplete="organization" required aria-describedby="bs-bedrijf-msg" />
+        <p id="bs-bedrijf-msg" class="error" data-msg></p>
+      </div>
+      <div class="field">
+        <label for="bs-land">Land</label>
+        <select id="bs-land" name="land" class="input">
+          <option value="NL">Nederland</option>
+          <option value="BE">België</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bs-bedrijfsnummer">KvK- of KBO-nummer <span class="font-normal text-muted">(optioneel)</span></label>
+        <input id="bs-bedrijfsnummer" name="bedrijfsnummer" class="input" inputmode="numeric" />
+      </div>
+      <div class="field sm:col-span-2">
+        <label for="bs-btw">Btw-nummer <span class="font-normal text-muted">(optioneel; bij een Belgisch bedrijf wordt de btw verlegd)</span></label>
+        <input id="bs-btw" name="btw" class="input" autocomplete="off" placeholder="NL123456789B01" aria-describedby="bs-btw-msg" />
+        <p id="bs-btw-msg" class="hint" data-btw-hint></p>
+      </div>
+    </fieldset>
+
+    <fieldset class="grid gap-4 sm:grid-cols-6">
+      <legend class="mb-2 text-lg font-medium">Bezorgadres</legend>
+      <div class="field sm:col-span-4">
+        <label for="bs-straat">Straat <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-straat" name="straat" class="input" autocomplete="address-line1" required aria-describedby="bs-straat-msg" />
+        <p id="bs-straat-msg" class="error" data-msg></p>
+      </div>
+      <div class="field sm:col-span-1">
+        <label for="bs-huisnummer">Nr. <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-huisnummer" name="huisnummer" class="input" inputmode="numeric" required aria-describedby="bs-huisnummer-msg" />
+        <p id="bs-huisnummer-msg" class="error" data-msg></p>
+      </div>
+      <div class="field sm:col-span-1">
+        <label for="bs-toevoeging">Toev.</label>
+        <input id="bs-toevoeging" name="toevoeging" class="input" />
+      </div>
+      <div class="field sm:col-span-2">
+        <label for="bs-postcode">Postcode <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-postcode" name="postcode" class="input" autocomplete="postal-code" required aria-describedby="bs-postcode-msg" />
+        <p id="bs-postcode-msg" class="error" data-msg></p>
+      </div>
+      <div class="field sm:col-span-4">
+        <label for="bs-plaats">Plaats <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-plaats" name="plaats" class="input" autocomplete="address-level2" required aria-describedby="bs-plaats-msg" />
+        <p id="bs-plaats-msg" class="error" data-msg></p>
+      </div>
+    </fieldset>
+
+    <fieldset class="grid gap-4 sm:grid-cols-2">
+      <legend class="mb-2 text-lg font-medium">Contactpersoon</legend>
+      <div class="field">
+        <label for="bs-voornaam">Voornaam <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-voornaam" name="voornaam" class="input" autocomplete="given-name" required aria-describedby="bs-voornaam-msg" />
+        <p id="bs-voornaam-msg" class="error" data-msg></p>
+      </div>
+      <div class="field">
+        <label for="bs-achternaam">Achternaam <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-achternaam" name="achternaam" class="input" autocomplete="family-name" required aria-describedby="bs-achternaam-msg" />
+        <p id="bs-achternaam-msg" class="error" data-msg></p>
+      </div>
+      <div class="field">
+        <label for="bs-email">E-mailadres <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-email" name="email" type="email" class="input" autocomplete="email" required aria-describedby="bs-email-msg" />
+        <p id="bs-email-msg" class="error" data-msg></p>
+      </div>
+      <div class="field">
+        <label for="bs-telefoon">Telefoonnummer <span class="req" aria-hidden="true">*</span></label>
+        <input id="bs-telefoon" name="telefoon" type="tel" class="input" autocomplete="tel" required aria-describedby="bs-telefoon-msg" />
+        <p id="bs-telefoon-msg" class="error" data-msg></p>
+      </div>
+      <div class="field sm:col-span-2">
+        <label for="bs-factuur">Factuur naar <span class="font-normal text-muted">(optioneel, als dit een ander e-mailadres is)</span></label>
+        <input id="bs-factuur" name="factuur_email" type="email" class="input" autocomplete="off" aria-describedby="bs-factuur-msg" />
+        <p id="bs-factuur-msg" class="error" data-msg></p>
+      </div>
+    </fieldset>
+
+    <div class="rounded-2xl bg-brand-50 p-5 ring-1 ring-brand-200" aria-live="polite">
+      <h3 class="font-medium">Overzicht</h3>
+      <dl class="mt-3 grid gap-1.5 text-sm">
+        <div class="flex justify-between gap-4"><dt data-bs-regel>1× {p.naam}</dt><dd data-bs-excl></dd></div>
+        <div class="flex justify-between gap-4"><dt>Verzending (NL en BE)</dt><dd>gratis</dd></div>
+        <div class="flex justify-between gap-4"><dt data-bs-btw-label>Btw 21%</dt><dd data-bs-btw></dd></div>
+        <div class="flex justify-between gap-4 border-t border-brand-200 pt-2 text-base font-semibold"><dt>Totaal</dt><dd data-bs-totaal></dd></div>
+      </dl>
+    </div>
+
+    <div class="hidden" aria-hidden="true">
+      <label for="bs-hp">Laat dit veld leeg</label>
+      <input id="bs-hp" name="hp_website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label class="check !font-normal">
+        <input type="checkbox" id="bs-akkoord" name="akkoord" required aria-describedby="bs-akkoord-msg" />
+        <span>
+          Ik bestel namens een bedrijf en ga akkoord met de
+          <a class="text-brand-600 underline" href={url('/bestelvoorwaarden')} target="_blank">bestelvoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
+          en de <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+          <span class="req" aria-hidden="true">*</span>
+        </span>
+      </label>
+      <p id="bs-akkoord-msg" class="error" data-msg></p>
+    </div>
+
+    <div data-turnstile-slot class="min-h-[65px]" hidden={!LEAD.turnstileSiteKey}></div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button type="submit" class="btn btn-primary btn-lg" data-bs-knop>Bestel en betaal</button>
+      <p class="text-sm text-muted">Je gaat naar de beveiligde betaalpagina van Mollie.</p>
+    </div>
+    <p class="error" role="alert" data-bs-fout></p>
+  </form>
+</section>
+
+<script>
+  import { track } from '@/lib/client/analytics';
+
+  // Window.turnstile is gedeclareerd in lib/client/flow.ts.
+  const form = document.querySelector<HTMLFormElement>('[data-bestel]');
+  if (form) {
+    const d = form.dataset;
+    const prijs = Number(d.prijs) || 0;
+    const max = Number(d.max) || 1;
+    const veld = (naam: string) => form.elements.namedItem(naam) as HTMLInputElement;
+    const waarde = (naam: string) => veld(naam).value.trim();
+    const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    const melding = (naam: string, tekst: string) => {
+      const el = veld(naam);
+      const msg = document.getElementById(`${el.id}-msg`);
+      if (msg && msg.classList.contains('error')) msg.textContent = tekst;
+      if (tekst) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+    };
+    const btwNormaal = () => waarde('btw').toUpperCase().replace(/[\s.-]/g, '');
+    /** Btw verlegd: Belgisch bedrijf met een geldig BE-btw-nummer (zelfde regel als Make). */
+    const verlegd = () => waarde('land') === 'BE' && /^BE[01][0-9]{9}$/.test(btwNormaal());
+    const aantal = () => Math.min(max, Math.max(1, Math.floor(Number(waarde('aantal')) || 1)));
+
+    // Status na terugkomst van Mollie.
+    const status = new URLSearchParams(location.search).get('status');
+    const statusBlok = status ? document.querySelector<HTMLElement>(`[data-bestel-status="${status}"]`) : null;
+    if (statusBlok) {
+      statusBlok.classList.remove('hidden');
+      statusBlok.focus();
+      if (status === 'betaald') track('bestelling_betaald', { product: d.slug ?? '' });
+    }
+
+    const overzicht = () => {
+      const excl = prijs * aantal();
+      const btw = verlegd() ? 0 : Math.round(excl * 21) / 100;
+      form.querySelector('[data-bs-regel]')!.textContent = `${aantal()}× ${d.naam}`;
+      form.querySelector('[data-bs-excl]')!.textContent = `${euro(excl)} excl. btw`;
+      form.querySelector('[data-bs-btw-label]')!.textContent = verlegd() ? 'Btw verlegd' : 'Btw 21%';
+      form.querySelector('[data-bs-btw]')!.textContent = euro(btw);
+      form.querySelector('[data-bs-totaal]')!.textContent = euro(excl + btw);
+      form.querySelector('[data-btw-hint]')!.textContent =
+        waarde('land') === 'BE' && waarde('btw') && !verlegd() ? 'Vul een geldig Belgisch btw-nummer in (BE0123456789) om de btw te verleggen.' : '';
+    };
+    overzicht();
+    form.addEventListener('input', overzicht);
+    form.addEventListener('change', overzicht);
+
+    // Turnstile pas laden als iemand het formulier gebruikt.
+    let widgetId: string | undefined;
+    const laadTurnstile = () => {
+      const slot = form.querySelector<HTMLElement>('[data-turnstile-slot]');
+      if (!d.turnstile || !slot || widgetId !== undefined) return;
+      const render = () => {
+        if (window.turnstile && widgetId === undefined) {
+          widgetId = window.turnstile.render(slot, { sitekey: d.turnstile, language: 'nl', appearance: 'interaction-only', action: 'bestelling' });
+        }
+      };
+      if (window.turnstile) return render();
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = render;
+      document.head.append(s);
+    };
+    form.addEventListener('focusin', laadTurnstile, { once: true });
+    form.querySelectorAll('input').forEach((el) => el.addEventListener('input', () => melding(el.name, '')));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fout = form.querySelector<HTMLElement>('[data-bs-fout]')!;
+      fout.textContent = '';
+      if (waarde('hp_website')) return;
+
+      let eerste = null as HTMLElement | null;
+      const controleer = (naam: string, ok: boolean, tekst: string) => {
+        melding(naam, ok ? '' : tekst);
+        if (!ok) eerste ??= veld(naam);
+      };
+      const land = waarde('land');
+      const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      controleer('aantal', Number.isInteger(Number(waarde('aantal'))) && aantal() === Number(waarde('aantal')), `Kies een aantal van 1 tot ${max}.`);
+      controleer('bedrijf', !!waarde('bedrijf'), 'Vul je bedrijfsnaam in.');
+      controleer('straat', !!waarde('straat'), 'Vul de straat in.');
+      controleer('huisnummer', /^\d+/.test(waarde('huisnummer')), 'Vul het huisnummer in.');
+      controleer(
+        'postcode',
+        land === 'BE' ? /^\d{4}$/.test(waarde('postcode')) : /^\d{4}\s?[A-Za-z]{2}$/.test(waarde('postcode')),
+        land === 'BE' ? 'Vul een Belgische postcode in, bijvoorbeeld 2000.' : 'Vul een postcode in, bijvoorbeeld 1234 AB.',
+      );
+      controleer('plaats', !!waarde('plaats'), 'Vul de plaats in.');
+      controleer('voornaam', !!waarde('voornaam'), 'Vul je voornaam in.');
+      controleer('achternaam', !!waarde('achternaam'), 'Vul je achternaam in.');
+      controleer('email', email.test(waarde('email')), 'Vul een geldig e-mailadres in, bijvoorbeeld naam@bedrijf.nl.');
+      controleer('telefoon', waarde('telefoon').replace(/\D/g, '').length >= 9, 'Vul een telefoonnummer in waarop we je kunnen bereiken.');
+      controleer('factuur_email', !waarde('factuur_email') || email.test(waarde('factuur_email')), 'Vul een geldig e-mailadres in, of laat dit veld leeg.');
+      controleer('akkoord', veld('akkoord').checked, 'Ga akkoord met de bestelvoorwaarden en de privacyverklaring.');
+      if (eerste) return eerste.focus();
+
+      const knop = form.querySelector<HTMLButtonElement>('[data-bs-knop]')!;
+      knop.disabled = true;
+      knop.textContent = 'Je gaat naar de betaalpagina…';
+      try {
+        laadTurnstile();
+        let token: string | null = null;
+        if (d.turnstile) {
+          for (let i = 0; i < 20 && !token; i++) {
+            token = window.turnstile?.getResponse(widgetId) || null;
+            if (!token) await new Promise((r) => setTimeout(r, 300));
+          }
+          if (!token) throw new Error('turnstile');
+        }
+        const ref = `RP-BS-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+        const land2 = land === 'BE' ? 'BE' : 'NL';
+        const res = await fetch(d.webhook!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            payload_version: 1,
+            request_type: 'preorder',
+            lead_ref: ref,
+            lead_source: 'shop',
+            submitted_at: new Date().toISOString(),
+            pagina: location.href.split('#')[0].split('?')[0],
+            product: { slug: d.slug, variant: 'stuk', platform: null, aantal: aantal(), reviewlink: waarde('reviewlink') || null },
+            bedrijf: { naam: waarde('bedrijf'), land: land2, bedrijfsnummer: waarde('bedrijfsnummer') || null, btw_nummer: btwNormaal() || null },
+            adres: {
+              straat: waarde('straat'),
+              huisnummer: waarde('huisnummer'),
+              toevoeging: waarde('toevoeging') || null,
+              postcode: land2 === 'NL' ? waarde('postcode').toUpperCase().replace(/^(\d{4})\s?([A-Z]{2})$/, '$1 $2') : waarde('postcode'),
+              plaats: waarde('plaats'),
+              land: land2,
+            },
+            contact: { voornaam: waarde('voornaam'), achternaam: waarde('achternaam'), email: waarde('email'), telefoon: waarde('telefoon') },
+            factuur_email: waarde('factuur_email') || null,
+            akkoord: { voorwaarden: true, versie: d.versie, tijdstip: new Date().toISOString() },
+            turnstile_token: token,
+          }),
+        });
+        const antwoord = (await res.json().catch(() => ({}))) as { ok?: boolean; checkoutUrl?: string };
+        if (!res.ok || !antwoord.ok || !antwoord.checkoutUrl) throw new Error(String(res.status));
+        track('bestelling_gestart', { product: d.slug ?? '', aantal: aantal() });
+        location.href = antwoord.checkoutUrl;
+      } catch (err) {
+        window.turnstile?.reset(widgetId);
+        knop.disabled = false;
+        knop.textContent = 'Bestel en betaal';
+        fout.textContent =
+          err instanceof Error && err.message === 'turnstile'
+            ? 'De beveiligingscontrole is nog niet afgerond. Staat er een vakje "Ik ben geen robot"? Vink het aan en klik daarna opnieuw op de knop.'
+            : `Het plaatsen van je bestelling is niet gelukt. Probeer het opnieuw of mail ons via ${d.fallbackEmail}.`;
+      }
+    });
+  }
+</script>

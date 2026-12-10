@@ -38,4 +38,4 @@ Commerciële opvolging is gebaseerd op het verplichte akkoord in de aanvraag ("I
 
 ## Templates
 
-Alle teksten staan in [`templates/`](templates/). Variabelen tussen `{{ }}` komen uit de data store/Teamleader. De demo-link is altijd `https://cloud.teamleader.eu/review-plus/bookings/u/review1/t/demonstratie-met-review-plus-2/`.
+Alle teksten staan in [`templates/`](templates/). Variabelen tussen `{{ }}` komen uit de data store/Teamleader. De demo-link is sinds 10-12-2026 `https://www.reviewplus.io/demo` (Google Agenda van support@reviewplus.io; Teamleader Bookings stopt op 16-12-2026).

@@ -6,8 +6,8 @@ export const brand = {
   legalName: 'Review Plus', // TODO: Jordan vult de juridische naam (zoals in KvK) in.
   mainSiteUrl: 'https://www.reviewplus.io',
   appLoginUrl: 'https://app.reviewplus.io/login',
-  demoBookingUrl:
-    'https://cloud.teamleader.eu/review-plus/bookings/u/review1/t/demonstratie-met-review-plus-2/',
+  /** Demo inplannen op de hoofdsite (Google Agenda van support@reviewplus.io); Teamleader Bookings stopt op 16-12-2026. */
+  demoBookingUrl: 'https://www.reviewplus.io/demo',
   email: 'support@reviewplus.io',
   /** Rasterlogo voor schema.org/Google (min. 112px). Icoon zelf: components/layout/Logo.astro */
   logo: '/assets/brand/logo-512.png',
