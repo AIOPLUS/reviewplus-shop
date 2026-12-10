@@ -18,7 +18,8 @@ export type EventName =
   | 'reviewteller_demo'
   | 'reviewteller_eigen'
   | 'preorder_gestart'
-  | 'preorder_betaald';
+  | 'preorder_betaald'
+  | 'actie_klik';
 
 type Props = Record<string, string | number | boolean>;
 

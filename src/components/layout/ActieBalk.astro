@@ -1,0 +1,24 @@
+---
+import { actie } from '@/config/actie';
+import { brand } from '@/config/brand';
+---
+<div class="bg-brand-600 text-white" data-actie data-actie-tot={actie.decemberTot}>
+  <p class="container-rp flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-center text-sm">
+    <span class="font-medium">
+      <span data-actie-december>{actie.naamDecember}</span><span data-actie-daarna hidden>{actie.naamDaarna}</span>:
+    </span>
+    <span>{actie.korting} korting op Review Plus Online bij jaarlijks betalen<span data-actie-december> (t/m 31 december)</span>.</span>
+    <a href={`${brand.mainSiteUrl}/plans`} class="underline underline-offset-2 hover:no-underline" data-track="actie_klik" data-track-plek="balk">Bekijk de plannen</a>
+  </p>
+</div>
+
+<script is:inline>
+  // Na de decemberdatum heet de actie "Starterskorting" (de korting blijft).
+  (function () {
+    const el = document.querySelector('[data-actie]');
+    const tot = el && el.getAttribute('data-actie-tot');
+    if (!tot || new Date() <= new Date(tot + 'T23:59:59+01:00')) return;
+    document.querySelectorAll('[data-actie-december]').forEach(function (n) { n.hidden = true; });
+    document.querySelectorAll('[data-actie-daarna]').forEach(function (n) { n.hidden = false; });
+  })();
+</script>

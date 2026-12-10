@@ -11,6 +11,7 @@ import Faq from '@/components/shop/Faq.astro';
 import CtaBand from '@/components/shop/CtaBand.astro';
 import TellerKaart from '@/components/shop/TellerKaart.astro';
 import ReviewTellerBlok from '@/components/shop/ReviewTellerBlok.astro';
+import ActieBlok from '@/components/shop/ActieBlok.astro';
 import { getProducts, getSectors, getTellers } from '@/lib/catalog';
 import { shopFaq } from '@/config/shop-content';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
@@ -56,6 +57,8 @@ const totem = products.find((p) => p.type === 'totem')!;
       </div>
     </div>
   </section>
+
+  <ActieBlok />
 
   <HowItWorks />
 

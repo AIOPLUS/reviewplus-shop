@@ -1,0 +1,36 @@
+---
+import { actie, actiePlannen } from '@/config/actie';
+import { brand } from '@/config/brand';
+---
+<section class="container-rp py-16" aria-labelledby="actie-titel">
+  <div class="grid gap-8 rounded-[var(--radius-panel)] border border-brand-200 bg-brand-50 px-6 py-10 md:px-10">
+    <div class="grid justify-items-center gap-3 text-center">
+      <p class="chip w-fit"><span data-actie-december>{actie.naamDecember}</span><span data-actie-daarna hidden>{actie.naamDaarna}</span></p>
+      <h2 id="actie-titel" class="max-w-2xl text-3xl md:text-4xl">{actie.korting} korting op Review Plus Online</h2>
+      <p class="max-w-xl text-ink-soft">
+        Betaal per jaar en je betaalt de helft per maand<span data-actie-december>, als je vóór 1 januari start</span>. Inclusief een gratis welkomstpakket met NFC-kaarten en totems.
+      </p>
+    </div>
+
+    <ul class="grid gap-4 md:grid-cols-3">
+      {actiePlannen.map((p) => (
+        <li class:list={['grid gap-3 rounded-[var(--radius-panel)] border bg-white p-6', p.uitgelicht ? 'border-brand-600 shadow-[var(--shadow-glow)]' : 'border-brand-200']}>
+          <p class="text-sm font-medium text-brand-600">{p.looptijd}</p>
+          <p class="flex items-end gap-2">
+            <span class="text-4xl font-medium leading-none tracking-[-0.02em] text-ink">€ {p.jaar}</span>
+            <span class="pb-0.5 text-sm text-ink-soft">/mnd</span>
+          </p>
+          <p class="text-sm text-ink-soft">
+            Bij jaarlijks betalen. Normaal <s>€ {p.kwartaal}</s> per maand, per kwartaal betaald. Excl. btw.
+          </p>
+          <p class="border-t border-line pt-3 text-sm text-ink-soft">Gratis: {p.pakket}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href={brand.demoBookingUrl} class="btn btn-primary btn-lg" data-track="demo_klik" data-track-plek="actie">Plan een demo</a>
+      <a href={`${brand.mainSiteUrl}/plans`} class="btn btn-secondary btn-lg" data-track="actie_klik" data-track-plek="blok">Bekijk de plannen</a>
+    </div>
+  </div>
+</section>
