@@ -5,8 +5,8 @@ export const brand = {
   name: 'Review Plus',
   /** Review Plus is een handelsnaam van de eenmanszaak PIEROT SALES. */
   legalName: 'PIEROT SALES',
-  /** KvK-nummer van PIEROT SALES; leeg = niet tonen. TODO: Jordan vult het in (wettelijk verplicht op de site). */
-  kvk: '',
+  /** KvK-nummer van PIEROT SALES (wettelijk verplicht op de site); leeg = niet tonen. */
+  kvk: '94211183',
   mainSiteUrl: 'https://www.reviewplus.io',
   appLoginUrl: 'https://app.reviewplus.io/login',
   /** Demo inplannen op de hoofdsite (Google Agenda van support@reviewplus.io); Teamleader Bookings stopt op 16-12-2026. */
