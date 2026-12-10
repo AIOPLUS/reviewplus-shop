@@ -1,0 +1,40 @@
+---
+/**
+ * Gedeelde slotartikelen van /bestelvoorwaarden en /pre-ordervoorwaarden: aansprakelijkheid, toepasselijk recht en
+ * vragen. Wijzigt deze tekst inhoudelijk, verhoog dan de versie van beide voorwaarden (config/bestellen.ts en config/preorder.ts).
+ */
+import { brand } from '@/config/brand';
+
+interface Props {
+  /** Nummer van het eerste artikel hier. */
+  start: number;
+  /** Link terug, bijvoorbeeld naar de shop of de productpagina. */
+  terug: { href: string; label: string };
+}
+const { start, terug } = Astro.props;
+---
+<h2>{start}. Aansprakelijkheid</h2>
+<ul>
+  <li>
+    We doen ons best om je meer reviews te helpen krijgen, maar hoeveel reviews je krijgt, hangt af van je klanten. Ook
+    reviewplatforms zoals Google kunnen hun regels of links veranderen. Daarvoor zijn we niet aansprakelijk.
+  </li>
+  <li>
+    Zijn we toch aansprakelijk, dan is dat beperkt tot het bedrag dat je voor de bestelling betaald hebt. Voor indirecte schade,
+    zoals gemiste omzet of winst, zijn we niet aansprakelijk.
+  </li>
+  <li>Deze beperkingen gelden niet bij opzet of bewuste roekeloosheid van onze kant.</li>
+</ul>
+
+<h2>{start + 1}. Wat verder geldt</h2>
+<ul>
+  <li>Op je bestelling gelden alleen deze voorwaarden, in de versie waarmee je akkoord ging. Eigen inkoop- of andere voorwaarden van je bedrijf gelden niet.</li>
+  <li>Staat er een duidelijke vergissing in een prijs of product op de site, dan hoeven we je bestelling niet tegen die prijs uit te voeren. Je krijgt dan je geld terug.</li>
+  <li>Op deze voorwaarden en je bestelling is Nederlands recht van toepassing; het Weens Koopverdrag (CISG) niet. Komen we er samen niet uit, dan beslist de bevoegde rechter in Nederland.</li>
+</ul>
+
+<h2>{start + 2}. Vragen</h2>
+<p>
+  Mail ons via <a href={`mailto:${brand.email}`}>{brand.email}</a> of beantwoord de bevestigingsmail. Hoe we met je gegevens
+  omgaan, lees je in onze <a href={`${brand.mainSiteUrl}/privacy-policy`}>privacyverklaring</a>. Terug naar de <a href={terug.href}>{terug.label}</a>.
+</p>

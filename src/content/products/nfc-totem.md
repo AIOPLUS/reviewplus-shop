@@ -36,7 +36,7 @@ faq:
   - vraag: Wat kost een NFC-totem?
     antwoord: Een totem kost € 24,95 excl. btw. Je bestelt er tot 20 per bestelling. De verzending naar Nederland en België is gratis.
   - vraag: Hoe betaal ik?
-    antwoord: Direct bij het bestellen, via iDEAL, Bancontact of creditcard (Mollie). Daarna ontvang je een bevestiging per e-mail en een factuur.
+    antwoord: Direct bij het bestellen, via iDEAL of creditcard (Mollie). Daarna ontvang je een bevestiging per e-mail en een factuur.
   - vraag: Hoe snel heb ik de totem?
     antwoord: We versturen je totem binnen 1 tot 3 werkdagen na je betaling.
   - vraag: Naar welke reviewpagina verwijst de totem?

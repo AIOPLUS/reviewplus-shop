@@ -43,7 +43,7 @@ faq:
   - vraag: Wat kost een reviewteller?
     antwoord: "€ 499 met 5 cijfers en € 699 met 7 cijfers, per stuk en exclusief btw. Verzending naar Nederland en België is gratis."
   - vraag: Hoe werkt de pre-order?
-    antwoord: Je kiest je teller en betaalt vooraf via iDEAL, Bancontact of creditcard. Zodra de eerste tellers binnen zijn, laten we je de verwachte leverdatum weten. Kunnen we onverwacht niet leveren, dan krijg je het volledige bedrag terug.
+    antwoord: Je kiest je teller en betaalt vooraf via iDEAL of creditcard. Zodra de eerste tellers binnen zijn, laten we je de verwachte leverdatum weten. Kunnen we onverwacht niet leveren, dan krijg je het volledige bedrag terug.
   - vraag: Kies ik 5 of 7 cijfers?
     antwoord: Met 5 cijfers telt de teller tot 99.999 reviews, met 7 cijfers tot 9.999.999. Voor één vestiging is 5 cijfers bijna altijd genoeg.
   - vraag: Hoe komen mijn reviews op de teller?

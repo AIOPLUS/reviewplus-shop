@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import VoorwaardenSlot from '@/components/shop/VoorwaardenSlot.astro';
 import { brand } from '@/config/brand';
 import { getProducts } from '@/lib/catalog';
 import { BESTELVOORWAARDEN_VERSIE, LEVERTIJD } from '@/config/bestellen';
@@ -8,12 +9,11 @@ import { url } from '@/lib/url';
 
 const producten = (await getProducts()).filter((p) => p.prijs > 0);
 const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-const datum = new Date(BESTELVOORWAARDEN_VERSIE + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-// TODO: laat deze bestelvoorwaarden controleren door een jurist (net als de pre-ordervoorwaarden).
+const datum = new Date(BESTELVOORWAARDEN_VERSIE.slice(0, 10) + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <BaseLayout
   title="Bestelvoorwaarden NFC-kaarten en totems | Review Plus"
-  description="De voorwaarden voor het bestellen van NFC-reviewkaarten en NFC-totems bij Review Plus: prijs, betaling via Mollie, levering en vragen."
+  description="De voorwaarden voor het bestellen van NFC-reviewkaarten en NFC-totems bij Review Plus: prijs, betaling via Mollie, levering, garantie en aansprakelijkheid."
   path="/bestelvoorwaarden"
   page="actievoorwaarden"
   schemas={[breadcrumbSchema([{ name: 'Shop', path: '/' }, { name: 'Bestelvoorwaarden', path: '/bestelvoorwaarden' }])]}
@@ -26,15 +26,22 @@ const datum = new Date(BESTELVOORWAARDEN_VERSIE + 'T12:00:00').toLocaleDateStrin
     <p class="mt-4 text-sm text-muted">Versie {BESTELVOORWAARDEN_VERSIE}, laatst bijgewerkt op {datum}.</p>
 
     <div class="prose-rp mt-8">
-      <h2>1. Voor wie</h2>
-      <p>De shop is alleen voor bedrijven in Nederland en België. Je bestelt namens het bedrijf dat je in het formulier invult.</p>
+      <h2>1. Wie we zijn en voor wie</h2>
+      <ul>
+        <li>
+          Review Plus is een handelsnaam van {brand.legalName}{brand.kvk && `, ingeschreven bij de KvK onder nummer ${brand.kvk}`}.
+          Je bereikt ons via <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        </li>
+        <li>De shop is alleen voor bedrijven in Nederland en België. Je bestelt namens het bedrijf dat je in het formulier invult, en je mag dat bedrijf vertegenwoordigen.</li>
+        <li>Omdat je als bedrijf bestelt, geldt het wettelijke herroepingsrecht voor consumenten niet. Wat je wel kunt, staat in artikel 4 en 5.</li>
+      </ul>
 
       <h2>2. Prijs en betaling</h2>
       <ul>
         {producten.map((p) => <li>{p.naam}: {euro(p.prijs)} per {p.extraEenheid}, exclusief btw.</li>)}
         <li>Over het bedrag rekenen we 21% btw. Bij een Belgisch bedrijf met een geldig btw-nummer wordt de btw verlegd.</li>
         <li>Verzending naar een adres in Nederland of België is gratis.</li>
-        <li>Je betaalt het volledige bedrag vooraf via Mollie (iDEAL, Bancontact of creditcard). Je bestelling is geplaatst zodra de betaling gelukt is. Je ontvangt daarvan een bevestiging per e-mail en daarna een factuur.</li>
+        <li>Je betaalt het volledige bedrag vooraf via Mollie, bijvoorbeeld met iDEAL of creditcard. Je bestelling is geplaatst zodra de betaling gelukt is. Je ontvangt daarvan een bevestiging per e-mail en daarna een factuur.</li>
       </ul>
 
       <h2>3. Levering</h2>
@@ -42,16 +49,24 @@ const datum = new Date(BESTELVOORWAARDEN_VERSIE + 'T12:00:00').toLocaleDateStrin
         <li>We versturen je bestelling binnen {LEVERTIJD} na je betaling.</li>
         <li>We koppelen de kaarten en totems aan de reviewpagina die je bij je bestelling opgeeft. Heb je geen link ingevuld, dan nemen we contact met je op voordat we versturen.</li>
         <li>We leveren op het bezorgadres dat je in het formulier invult. Controleer het adres goed. Wil je het adres wijzigen, antwoord dan op de bevestigingsmail.</li>
+        <li>Raakt een pakket kwijt of beschadigd tijdens de verzending, dan sturen we kosteloos een nieuwe.</li>
+        <li>Kunnen we je bestelling onverwacht niet leveren, dan krijg je het volledige bedrag dat je betaald hebt terug.</li>
       </ul>
 
-      <h2>4. Kunnen we niet leveren?</h2>
-      <p>Kunnen we je bestelling onverwacht niet leveren, dan krijg je het volledige bedrag dat je betaald hebt terug.</p>
-
-      <h2>5. Vragen</h2>
+      <h2>4. Annuleren</h2>
       <p>
-        Mail ons via <a href={`mailto:${brand.email}`}>{brand.email}</a> of beantwoord de bevestigingsmail. Hoe we met je gegevens
-        omgaan, lees je in onze <a href={`${brand.mainSiteUrl}/privacy-policy`}>privacyverklaring</a>. Terug naar de <a href={url('/')}>shop</a>.
+        Zolang we je bestelling nog niet verstuurd hebben, kun je hem kosteloos annuleren door op de bevestigingsmail te antwoorden.
+        Je krijgt dan het volledige bedrag terug. Daarna kan dat niet meer, omdat de kaarten en totems aan jouw reviewpagina gekoppeld zijn.
       </p>
+
+      <h2>5. Garantie en klachten</h2>
+      <ul>
+        <li>Controleer je bestelling als je hem ontvangt. Klopt er iets niet, of werkt een kaart of totem niet, meld het ons dan binnen 14 dagen.</li>
+        <li>Werkt de NFC-chip of de link binnen 12 maanden na levering niet meer bij normaal gebruik, dan vervangen we de kaart of totem kosteloos.</li>
+        <li>De garantie geldt niet voor schade door verkeerd gebruik of een ongeluk. De telefoon van je klant moet NFC ondersteunen; de meeste smartphones doen dat.</li>
+      </ul>
+
+      <VoorwaardenSlot start={6} terug={{ href: url('/'), label: 'shop' }} />
     </div>
   </article>
 </BaseLayout>
