@@ -5,20 +5,26 @@ interface Props {
   title?: string;
   text?: string;
   sector?: string;
+  /** Eigen knop (bijv. naar de demo); zonder deze twee gaat de knop naar de aanvraagflow. */
+  href?: string;
+  label?: string;
 }
 const {
   title = 'Vraag vandaag nog je gratis NFC-kaarten aan',
   text = 'Gratis voor bedrijven in Nederland en België, ook gratis verzonden. Je zit nergens aan vast.',
   sector,
+  href,
+  label = 'Vraag gratis aan',
 } = Astro.props;
 const q = sector ? `?sector=${sector}` : '';
+const knopHref = href ?? url(`/aanvragen${q}`);
 ---
 <section class="container-rp py-16">
   <div class="relative grid justify-items-center gap-5 overflow-hidden rounded-[var(--radius-panel)] border border-brand-200 bg-white px-6 pb-36 pt-14 text-center md:pb-24">
     <p class="text-sm font-medium tracking-wide text-brand-600">Laat je review achter. <span class="text-ink">Tap. Review.</span></p>
     <h2 class="relative max-w-2xl text-3xl md:text-4xl">{title}</h2>
     <p class="relative max-w-xl text-ink-soft">{text}</p>
-    <a href={url(`/aanvragen${q}`)} class="btn btn-primary btn-lg relative">Vraag gratis aan</a>
+    <a href={knopHref} class="btn btn-primary btn-lg relative" data-track={href ? 'demo_klik' : undefined} data-track-plek={href ? 'cta' : undefined}>{label}</a>
     <BrandCorners />
   </div>
 </section>
