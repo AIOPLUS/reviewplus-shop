@@ -1,42 +1,44 @@
 ---
 /**
  * Voorpagina van de shop. Sinds 10-12-2026 opent hij met de actie op Review Plus Online
- * (t/m 31-12-2026 "Decemberactie", daarna "Starterskorting"); de gratis NFC-actie is op 1-12-2026 verlopen
- * en staat niet meer op de voorpagina. De live reviewteller (pre-order) blijft.
+ * (t/m 31-12-2026 "Decemberactie", daarna "Starterskorting"); de gratis NFC-actie is op 1-12-2026 verlopen.
+ * Daaronder het aanbod: NFC-kaarten en totems los te koop (direct betalen) en de live reviewteller (pre-order).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ActieBlok from '@/components/shop/ActieBlok.astro';
+import ProductCard from '@/components/shop/ProductCard.astro';
 import SocialProof from '@/components/shop/SocialProof.astro';
 import Faq from '@/components/shop/Faq.astro';
 import CtaBand from '@/components/shop/CtaBand.astro';
 import TellerKaart from '@/components/shop/TellerKaart.astro';
 import ReviewTellerBlok from '@/components/shop/ReviewTellerBlok.astro';
 import { brand } from '@/config/brand';
-import { getTellers } from '@/lib/catalog';
+import { getProducts, getTellers } from '@/lib/catalog';
 import { shopFaq } from '@/config/shop-content';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 
+const products = (await getProducts()).filter((p) => p.prijs > 0);
 const tellers = await getTellers();
 ---
 <BaseLayout
   title="50% korting op Review Plus Online | Review Plus Shop"
-  description="Betaal Review Plus Online per jaar en krijg 50% korting: vanaf € 29,95 per maand excl. btw, met een gratis welkomstpakket NFC-kaarten en totems. Plan een demo van 30 minuten."
+  description="Betaal Review Plus Online per jaar en krijg 50% korting: vanaf € 29,95 per maand excl. btw, met een gratis welkomstpakket NFC-kaarten en totems. Of bestel losse NFC-reviewkaarten en totems."
   path="/"
   page="home"
   schemas={[breadcrumbSchema([{ name: 'Shop', path: '/' }]), faqSchema(shopFaq)]}
 >
   <ActieBlok />
 
-  <ReviewTellerBlok />
-
   <section id="producten" class="container-rp scroll-mt-24 py-12" aria-labelledby="producten-title">
-    <p class="eyebrow">Pre-order</p>
-    <h2 id="producten-title" class="mt-2 text-3xl md:text-4xl">Kies je reviewteller</h2>
+    <p class="eyebrow">Het aanbod</p>
+    <h2 id="producten-title" class="mt-2 text-3xl md:text-4xl">Kies wat bij jouw bedrijf past</h2>
     <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {products.map((p) => <ProductCard product={p} />)}
       {tellers.map((t) => <TellerKaart teller={t} />)}
     </div>
   </section>
 
+  <ReviewTellerBlok />
   <SocialProof />
   <Faq items={shopFaq} />
   <CtaBand

@@ -35,6 +35,11 @@ export const shopFaq = [
       'Plan een vrijblijvende demo van 30 minuten via Google Meet op reviewplus.io/demo. Je kiest zelf een dag en tijd. In de demo laten we zien hoe Review Plus werkt voor jouw bedrijf.',
   },
   {
+    vraag: 'Kan ik NFC-kaarten of totems los kopen?',
+    antwoord:
+      'Ja. Een NFC-reviewkaart kost € 9,95 en een NFC-totem € 24,95, exclusief btw. Je betaalt direct via iDEAL, Bancontact of creditcard, de verzending naar Nederland en België is gratis en we versturen binnen 1 tot 3 werkdagen.',
+  },
+  {
     vraag: 'Wat is de live reviewteller?',
     antwoord:
       'Een houten teller met mechanische klapcijfers die het logo van je reviewplatform, je gemiddelde score en je aantal reviews laat zien. Er is een versie voor Google, Trustpilot, Tripadvisor, Booking.com, Airbnb en Yelp, met 5 of 7 cijfers. Nu te pre-orderen vanaf € 499 excl. btw.',

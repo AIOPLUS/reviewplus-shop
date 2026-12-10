@@ -16,6 +16,7 @@ Lead-shop van Review Plus, live op https://shop.reviewplus.io. De instructies va
 - **Make**:
   - `docs/LEAD-PAYLOAD.md`: het payloadcontract van alle formulieren (ook van de hoofdsite en View Plus). Werk het bij als je een payload wijzigt.
   - De inrichting van Make (routes, datastore) staat in de privé repo `AIOPLUS/reviewplus`: `docs/make/MAKE-SCENARIO.md` (lokaal `../docs/make/MAKE-SCENARIO.md`). Make wijzigen gaat via de skill `make-wijziging`, na Jordans akkoord.
+- **Losse verkoop NFC-kaarten (€ 9,95 per kaart) en totems (€ 24,95)**, sinds 10-12-2026: `BestelForm` op de productpagina, `src/config/bestellen.ts`, `/bestelvoorwaarden`; via dezelfde Make-route als de pre-order. Zie `docs/BESTELLEN.md`. De gratis actie is verlopen; `/aanvragen` toont alleen een melding.
 - **Live reviewteller (pre-order, € 499 / € 699 excl. btw)**: `src/content/tellers/`, `src/lib/reviewplatformen.ts`, componenten `Teller*`, `EigenScore`, `PreorderForm`; Make-route 5e (Mollie). Zie `docs/REVIEWTELLER.md`. Aparte collectie, zodat de gratis aanvraagflow, `products` in /products.json en Make ongemoeid blijven.
 - **Opvolgmails**: `docs/OPVOLGING.md` en `docs/templates/`.
 - **Lokaal testen zonder Make**: `npm run mock-webhook`.
