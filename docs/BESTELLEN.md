@@ -26,7 +26,7 @@ Sinds 10-12-2026 (besluit Jordan) verkoopt de shop NFC-reviewkaarten en NFC-tote
 
 ## Make
 
-Route Pre-order rekende tot 10-12-2026 alleen met de live reviewteller (slug, productnaam, terugkeerpagina en mailteksten stonden er vast in). Voor de losse verkoop moet hij algemener; zie `docs/make/MAKE-SCENARIO.md` in `AIOPLUS/reviewplus`. Tot die wijziging live is, geeft Make bij een bestelling van kaarten of totems `{"ok": false}` en ziet de klant een foutmelding met het e-mailadres van support.
+Route Pre-order rekende tot 10-12-2026 alleen met de live reviewteller. Sinds 10-12-2026 (live, akkoord Jordan) werkt hij per product: prijs, naam en maximum komen uit `offerte_producten` op slug, de mails zeggen "Bestelling" met de reviewlink, en de klant komt terug op de productpagina. Een ongeldige bestelling (onbekend product, variant niet `stuk`, geen akkoord) geeft `{"ok": false}` (400). Details per module: `docs/make/MAKE-SCENARIO.md` in `AIOPLUS/reviewplus`.
 
 ## Lokaal testen
 
