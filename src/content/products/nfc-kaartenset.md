@@ -37,7 +37,7 @@ faq:
   - vraag: Wat kost een NFC-reviewkaart?
     antwoord: Een kaart kost € 9,95 excl. btw. Je kiest zelf hoeveel kaarten je bestelt, tot 50 per bestelling. De verzending naar Nederland en België is gratis.
   - vraag: Hoe betaal ik?
-    antwoord: Direct bij het bestellen, via iDEAL, Bancontact of creditcard (Mollie). Daarna ontvang je een bevestiging per e-mail en een factuur.
+    antwoord: Direct bij het bestellen, via iDEAL of creditcard (Mollie). Daarna ontvang je een bevestiging per e-mail en een factuur.
   - vraag: Hoe snel heb ik de kaarten?
     antwoord: We versturen je kaarten binnen 1 tot 3 werkdagen na je betaling.
   - vraag: Werkt een NFC-kaart met iedere telefoon?

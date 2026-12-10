@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import VoorwaardenSlot from '@/components/shop/VoorwaardenSlot.astro';
 import { brand } from '@/config/brand';
 import { getTellers } from '@/lib/catalog';
 import { PREORDER_VOORWAARDEN_VERSIE } from '@/config/preorder';
@@ -12,7 +13,7 @@ const prijs = (id: string) => {
   return p == null ? 'volgt' : `€ ${p.toLocaleString('nl-NL')}`;
 };
 const datum = new Date(PREORDER_VOORWAARDEN_VERSIE + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-// TODO: laat deze pre-ordervoorwaarden controleren door een jurist (zie docs/REVIEWTELLER.md).
+
 ---
 <BaseLayout
   title="Pre-ordervoorwaarden live reviewteller | Review Plus"
@@ -30,15 +31,22 @@ const datum = new Date(PREORDER_VOORWAARDEN_VERSIE + 'T12:00:00').toLocaleDateSt
     <p class="mt-4 text-sm text-muted">Versie {PREORDER_VOORWAARDEN_VERSIE}, laatst bijgewerkt op {datum}.</p>
 
     <div class="prose-rp mt-8">
-      <h2>1. Voor wie</h2>
-      <p>De pre-order is alleen voor bedrijven in Nederland en België. Je bestelt namens het bedrijf dat je in het formulier invult.</p>
+      <h2>1. Wie we zijn en voor wie</h2>
+      <ul>
+        <li>
+          Review Plus is een handelsnaam van {brand.legalName}{brand.kvk && `, ingeschreven bij de KvK onder nummer ${brand.kvk}`}.
+          Je bereikt ons via <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        </li>
+        <li>De pre-order is alleen voor bedrijven in Nederland en België. Je bestelt namens het bedrijf dat je in het formulier invult, en je mag dat bedrijf vertegenwoordigen.</li>
+        <li>Omdat je als bedrijf bestelt, geldt het wettelijke herroepingsrecht voor consumenten niet. Wat je wel kunt, staat in artikel 5 en 6.</li>
+      </ul>
 
       <h2>2. Prijs en betaling</h2>
       <ul>
         <li>De live reviewteller kost {prijs('5-cijfers')} (5 cijfers) of {prijs('7-cijfers')} (7 cijfers) per stuk, exclusief btw.</li>
         <li>Over het bedrag rekenen we 21% btw. Bij een Belgisch bedrijf met een geldig btw-nummer wordt de btw verlegd.</li>
         <li>Verzending naar een adres in Nederland of België is gratis.</li>
-        <li>Je betaalt het volledige bedrag vooraf via Mollie (iDEAL, Bancontact of creditcard). Je pre-order is geplaatst zodra de betaling gelukt is. Je ontvangt daarvan een bevestiging per e-mail en daarna een factuur.</li>
+        <li>Je betaalt het volledige bedrag vooraf via Mollie, bijvoorbeeld met iDEAL of creditcard. Je pre-order is geplaatst zodra de betaling gelukt is. Je ontvangt daarvan een bevestiging per e-mail en daarna een factuur.</li>
       </ul>
 
       <h2>3. Levering</h2>
@@ -51,11 +59,19 @@ const datum = new Date(PREORDER_VOORWAARDEN_VERSIE + 'T12:00:00').toLocaleDateSt
       <h2>4. Kunnen we niet leveren?</h2>
       <p>Kunnen we de teller onverwacht niet leveren, dan krijg je het volledige bedrag dat je betaald hebt terug.</p>
 
-      <h2>5. Vragen</h2>
+      <h2>5. Annuleren</h2>
       <p>
-        Mail ons via <a href={`mailto:${brand.email}`}>{brand.email}</a> of beantwoord de bevestigingsmail. Hoe we met je gegevens
-        omgaan, lees je in onze <a href={`${brand.mainSiteUrl}/privacy-policy`}>privacyverklaring</a>. Terug naar de <a href={url('/live-reviewteller')}>live reviewteller</a>.
+        Zolang we je teller nog niet verstuurd hebben, kun je je pre-order kosteloos annuleren door op de bevestigingsmail te antwoorden.
+        Je krijgt dan het volledige bedrag terug.
       </p>
+
+      <h2>6. Garantie en klachten</h2>
+      <p>
+        Controleer de teller als je hem ontvangt. Werkt hij niet of klopt er iets niet, meld het ons dan binnen 14 dagen. We zorgen dan
+        kosteloos voor herstel of vervanging. Dat geldt niet voor schade door verkeerd gebruik of een ongeluk.
+      </p>
+
+      <VoorwaardenSlot start={7} terug={{ href: url('/live-reviewteller'), label: 'live reviewteller' }} />
     </div>
   </article>
 </BaseLayout>
