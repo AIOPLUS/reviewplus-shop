@@ -12,7 +12,7 @@ Sinds 10-12-2026 (besluit Jordan) verkoopt de shop NFC-reviewkaarten en NFC-tote
 - Prijzen en maxima staan in `src/content/products/*.md` (`prijs`, `maxExtra`).
 - Verzending naar NL en BE is gratis. Levertijd: 1 tot 3 werkdagen na betaling (`src/config/bestellen.ts`).
 - Voorwaarden: `/bestelvoorwaarden` (versie in `src/config/bestellen.ts`; nog te laten controleren door een jurist).
-- Bij een abonnement op Review Plus Online krijgt de klant een gratis welkomstpakket met kaarten en totems (`src/config/actie.ts`).
+- Bij een abonnement op Review Plus Online krijgt de klant een gratis welkomstpakket met kaarten en totems (5 kaarten en 3 totems; `src/config/aanbod.ts`, vanaf 1-1-2027).
 
 ## Flow
 
