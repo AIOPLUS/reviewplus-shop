@@ -24,7 +24,7 @@ export const GET: APIRoute = async () => {
 > ${brand.name} is reputatiemanagement-software uit Nederland. In deze shop bestellen bedrijven in Nederland en België NFC-reviewkaarten en NFC-totems waarmee klanten met één tik een review achterlaten, en de live reviewteller (pre-order).
 
 ## ${aanbod.naam}
-Eén pakket; je kiest hoe lang je vooruitbetaalt en zit nooit langer vast dan die periode. Gratis welkomstpakket: ${aanbod.welkomstpakket}.
+Eén pakket; je kiest hoe lang je vooruitbetaalt en zit nooit langer vast dan die periode. Daarna verlengt het met dezelfde periode, opzeggen tot 30 dagen voor het einde. Gratis welkomstpakket: ${aanbod.welkomstpakket}.
 ${planLines.join('\n')}
 Plannen: ${brand.mainSiteUrl}/plans
 
