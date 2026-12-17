@@ -1,11 +1,11 @@
 ---
 /**
- * Voorpagina van de shop. Sinds 10-12-2026 opent hij met de actie op Review Plus Online
- * (t/m 31-12-2026 "Decemberactie", daarna "Starterskorting"); de gratis NFC-actie is op 1-12-2026 verlopen.
+ * Voorpagina van de shop. Vanaf 1-1-2027 opent hij met het aanbod van Review Plus Online (Pakket A, één pakket
+ * per kwartaal, halfjaar of jaar); dat vervangt de Decemberactie. De gratis NFC-actie is op 1-12-2026 verlopen.
  * Daaronder het aanbod: NFC-kaarten en totems los te koop (direct betalen) en de live reviewteller (pre-order).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ActieBlok from '@/components/shop/ActieBlok.astro';
+import AanbodBlok from '@/components/shop/AanbodBlok.astro';
 import ProductCard from '@/components/shop/ProductCard.astro';
 import SocialProof from '@/components/shop/SocialProof.astro';
 import Faq from '@/components/shop/Faq.astro';
@@ -21,13 +21,13 @@ const products = (await getProducts()).filter((p) => p.prijs > 0);
 const tellers = await getTellers();
 ---
 <BaseLayout
-  title="50% korting op Review Plus Online | Review Plus Shop"
-  description="Betaal Review Plus Online per jaar en krijg 50% korting: vanaf € 29,95 per maand excl. btw, met een gratis welkomstpakket NFC-kaarten en totems. Of bestel losse NFC-reviewkaarten en totems."
+  title="Review Plus Online vanaf € 30 per maand | Review Plus Shop"
+  description="Eén pakket Review Plus Online, vanaf € 30 per maand excl. btw bij betaling per jaar, met een gratis welkomstpakket NFC-kaarten en totems. Of bestel losse NFC-reviewkaarten en totems."
   path="/"
   page="home"
   schemas={[breadcrumbSchema([{ name: 'Shop', path: '/' }]), faqSchema(shopFaq)]}
 >
-  <ActieBlok />
+  <AanbodBlok />
 
   <section id="producten" class="container-rp scroll-mt-24 py-12" aria-labelledby="producten-title">
     <p class="eyebrow">Het aanbod</p>
