@@ -44,4 +44,4 @@ faq:
     antwoord: Naar jouw eigen reviewpagina, bijvoorbeeld je Google Bedrijfsprofiel. Vul bij je bestelling de link naar die pagina in, dan koppelen wij de stickers eraan.
 ---
 
-Een sticker is de kleinste manier om om een review te vragen. Plak hem waar je klant toch al even stilstaat: bij de deur, aan de kassa of op tafel.
+Een sticker vraagt om een review zonder dat jij iets hoeft te zeggen. Plak hem waar je klant toch al even stilstaat: bij de deur, aan de kassa of op tafel.
