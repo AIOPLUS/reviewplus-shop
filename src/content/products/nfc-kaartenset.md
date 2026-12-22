@@ -26,7 +26,7 @@ voordelen:
   - QR-code op de kaart voor telefoons zonder NFC
   - Gekoppeld aan jouw eigen reviewpagina
   - Handig bij de kassa, op tafel of bij de rekening
-  - Levering in 1 tot 3 werkdagen, gratis verzonden in Nederland en België
+  - Verzonden binnen 1 tot 3 werkdagen, gratis in Nederland en België
 afbeeldingen: [kaart-reviewzijde-3d-uitgeknipt.webp, kaart-logozijde-3d-uitgeknipt.webp]
 afbeeldingAlts:
   - "Review Plus NFC-reviewkaart met de tekst \"Laat je review achter.\", vijf sterren en \"Tap. Review.\""
