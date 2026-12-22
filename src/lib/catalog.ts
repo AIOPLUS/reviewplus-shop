@@ -1,17 +1,48 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { LEVERTIJD } from '@/config/bestellen';
+import { formatPrice } from './format';
 
 export type Product = CollectionEntry<'products'>['data'];
 export type Sector = CollectionEntry<'sectors'>['data'];
 
 export async function getProducts(): Promise<Product[]> {
   const entries = await getCollection('products');
-  return entries.map((e) => e.data).sort((a, b) => a.volgorde - b.volgorde);
+  return entries.map((e) => (e.data.opAanvraag ? { ...e.data, ...e.data.aanvraag } : e.data)).sort((a, b) => a.volgorde - b.volgorde);
 }
+
+/** Direct te bestellen en te betalen. Alleen deze producten hebben een prijs op de site en staan in /products.json. */
+export const isTeBestellen = (p: Pick<Product, 'opAanvraag' | 'prijs'>): boolean => !p.opAanvraag && p.prijs > 0;
 
 export async function getSectors(): Promise<Sector[]> {
   const entries = await getCollection('sectors');
   return entries.map((e) => e.data);
 }
+
+const MEERVOUD: Record<string, string> = { kaart: 'kaarten', totem: 'totems', sticker: 'stickers', hanger: 'hangers', 'set van 500': 'sets van 500' };
+
+/** Meervoud van de eenheid van een product: "kaarten", "stickers". */
+export const meervoudVan = (p: Pick<Product, 'extraEenheid'>): string => MEERVOUD[p.extraEenheid] ?? `${p.extraEenheid}s`;
+
+/** Prijs en eenheid apart: "€ 9,95" + "per kaart", of bij een set "€ 50" + "per 500 stuks". */
+export function prijsDelen(p: Pick<Product, 'prijs' | 'extraEenheid' | 'setVan'>): { bedrag: string; per: string } {
+  return p.setVan
+    ? { bedrag: formatPrice(p.prijs).replace(/,00$/, ''), per: `per ${p.setVan} stuks` }
+    : { bedrag: formatPrice(p.prijs), per: `per ${p.extraEenheid}` };
+}
+
+export const OP_AANVRAAG = 'Op aanvraag';
+
+/** Labels over voorraad en levering. Maatwerk heeft een eigen leverregel en nooit de vaste levertijd. */
+export const voorraadLabel = (p: Pick<Product, 'levering' | 'opAanvraag'>): string =>
+  p.opAanvraag ? OP_AANVRAAG : p.levering ? 'Op maat gedrukt' : 'Op voorraad';
+export const leverLabel = (p: Pick<Product, 'levering' | 'opAanvraag'>): string =>
+  p.opAanvraag ? OP_AANVRAAG : (p.levering ?? `Op voorraad · verzonden binnen ${LEVERTIJD}`);
+
+/**
+ * Alleen de kaarten en de totem horen bij de oude gratis aanvraag. Make-route 1 en de aanvraagflow lezen `products` uit
+ * /products.json; nieuwe losse producten (sticker, hanger, visitekaartje) staan daarom alleen onder `offerte_producten`.
+ */
+export const isAanvraagProduct = (p: Pick<Product, 'type'>): boolean => p.type === 'kaartenset' || p.type === 'totem';
 
 /** Publieke catalogus: gebruikt door /products.json (Make herberekent bedragen hieruit) en de aanvraagflow. */
 export interface PublicProduct {
@@ -47,7 +78,7 @@ export function toPublic(p: Product): PublicProduct {
 }
 
 /**
- * Losse verkoop van NFC-kaarten en totems (sinds 10-12-2026): ook onder `offerte_producten` in /products.json, met één
+ * Losse verkoop van NFC-kaarten en totems (sinds 10-12-2026), stickers, hangers en visitekaartjes: ook onder `offerte_producten` in /products.json, met één
  * variant `stuk`. De Make-route Pre-order zoekt de prijs op slug en variant (zie docs/BESTELLEN.md).
  */
 export function bestelPubliek(p: Product) {
@@ -65,11 +96,12 @@ export function bestelPubliek(p: Product) {
 /** Specs zonder TODO-waarden (die tonen we niet op de site). */
 export function visibleSpecs(p: Product): { label: string; value: string }[] {
   const rows = [
-    { label: 'Inhoud', value: p.specs.inhoud ?? '' },
+    // De inhoud hoort bij de prijs ("per sticker", "500 kaartjes per set").
+    { label: 'Inhoud', value: p.opAanvraag ? '' : (p.specs.inhoud ?? '') },
     { label: 'Afmeting', value: p.specs.afmeting },
     { label: 'Materiaal', value: p.specs.materiaal },
     { label: 'NFC-chip', value: p.specs.nfcChip },
-    { label: 'QR-code', value: p.specs.qr ? 'Ja, voor telefoons zonder NFC' : 'Nee' },
+    { label: 'QR-code', value: !p.specs.qr ? 'Nee' : p.specs.nfcChip === 'Geen' ? 'Ja' : 'Ja, voor telefoons zonder NFC' },
     { label: 'Werkt met', value: p.platformen.join(', ') },
   ];
   return rows.filter((r) => r.value && !/^TODO/i.test(r.value));

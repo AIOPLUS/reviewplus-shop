@@ -2,12 +2,12 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import VoorwaardenSlot from '@/components/shop/VoorwaardenSlot.astro';
 import { brand } from '@/config/brand';
-import { getProducts } from '@/lib/catalog';
+import { getProducts, isTeBestellen } from '@/lib/catalog';
 import { BESTELVOORWAARDEN_VERSIE, LEVERTIJD } from '@/config/bestellen';
 import { breadcrumbSchema } from '@/lib/schema';
 import { url } from '@/lib/url';
 
-const producten = (await getProducts()).filter((p) => p.prijs > 0);
+const producten = (await getProducts()).filter(isTeBestellen);
 const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const datum = new Date(BESTELVOORWAARDEN_VERSIE.slice(0, 10) + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 ---

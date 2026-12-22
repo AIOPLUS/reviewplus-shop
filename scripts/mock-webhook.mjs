@@ -13,7 +13,7 @@ import http from 'node:http';
 import { writeFileSync } from 'node:fs';
 
 const PORT = Number(process.env.PORT || 8787);
-const PRICES = { 'nfc-kaartenset': 9.95, 'nfc-totem': 24.95 };
+const PRICES = { 'nfc-kaartenset': 9.95, 'nfc-totem': 24.95, 'nfc-sticker': 7.95, 'nfc-hanger': 12.95, 'qr-visitekaartjes': 50 };
 const payments = new Map();
 let remaining = 1000; // voorraadteller (zoals scenario F in Make)
 
@@ -26,6 +26,7 @@ const cors = {
 function validate(p) {
   const errors = [];
   if (p.request_type === 'nieuwsbrief') return p.email ? [] : ['email ontbreekt'];
+  if (p.request_type === 'contact') return ['voornaam', 'achternaam', 'email'].filter((k) => !p.contact?.[k]).concat(p.bericht ? [] : ['bericht']).map((k) => `${k} ontbreekt`);
   for (const k of ['lead_ref', 'bedrijf', 'contact', 'bezorgadres', 'producten', 'toestemming']) if (!p[k]) errors.push(`${k} ontbreekt`);
   if (p.bedrijf?.bedrijfsnummer_type === 'kvk' && !/^\d{8}$/.test(p.bedrijf.bedrijfsnummer)) errors.push('kvk ongeldig');
   if (p.bedrijf?.bedrijfsnummer_type === 'kbo' && !/^[01]\d{3}\.\d{3}\.\d{3}$/.test(p.bedrijf.bedrijfsnummer)) errors.push('kbo ongeldig');

@@ -4,10 +4,10 @@ import ProductVisual from '@/components/shop/ProductVisual.astro';
 import PriceTag from '@/components/shop/PriceTag.astro';
 import Faq from '@/components/shop/Faq.astro';
 import CtaBand from '@/components/shop/CtaBand.astro';
+import AanvraagForm from '@/components/shop/AanvraagForm.astro';
 import BestelForm from '@/components/shop/BestelForm.astro';
-import { getProducts, visibleSpecs, type Product } from '@/lib/catalog';
+import { getProducts, leverLabel, visibleSpecs, type Product } from '@/lib/catalog';
 import { brand } from '@/config/brand';
-import { LEVERTIJD } from '@/config/bestellen';
 import { breadcrumbSchema, faqSchema, productSchema } from '@/lib/schema';
 import { absoluteUrl, url } from '@/lib/url';
 import { render, getEntry } from 'astro:content';
@@ -24,11 +24,11 @@ interface Props {
 const { product: p } = Astro.props;
 const entry = await getEntry('products', p.slug);
 const { Content } = entry ? await render(entry) : { Content: null };
-const isTotem = p.type === 'totem';
 const specs = visibleSpecs(p);
+const metNfc = p.specs.nfcChip !== 'Geen';
 const ogImage = `/og/${p.slug}.png`;
 // Sinds 10-12-2026 los te koop (de gratis actie is op 1-12-2026 verlopen).
-const title = `${p.naam} bestellen | Review Plus`;
+const title = `${p.naam} ${p.opAanvraag ? 'aanvragen' : 'bestellen'} | Review Plus`;
 ---
 <BaseLayout
   title={title}
@@ -37,7 +37,8 @@ const title = `${p.naam} bestellen | Review Plus`;
   ogImage={ogImage}
   page="product"
   schemas={[
-    productSchema(p, absoluteUrl(ogImage)),
+    // Zonder prijs is een Product-schema onvolledig.
+    ...(p.opAanvraag ? [] : [productSchema(p, absoluteUrl(ogImage))]),
     breadcrumbSchema([{ name: 'Shop', path: '/' }, { name: p.naam, path: `/${p.slug}` }]),
     faqSchema(p.faq),
   ]}
@@ -60,11 +61,11 @@ const title = `${p.naam} bestellen | Review Plus`;
         ))}
       </div>
       {p.afbeeldingen.length > 1 && (
-        <div class="grid grid-cols-4 gap-2" role="group" aria-label="Productfoto's">
+        <div class="grid grid-cols-4 gap-2" role="group" aria-label={p.voorbeeld ? 'Ontwerpen' : "Productfoto's"}>
           {p.afbeeldingen.map((_, i) => (
-            <button type="button" data-thumb={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Foto ${i + 1}: ${p.afbeeldingAlts[i] ?? p.naam}`}
+            <button type="button" data-thumb={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${p.voorbeeld ? 'Ontwerp' : 'Foto'} ${i + 1}: ${p.afbeeldingAlts[i] ?? p.naam}`}
               class="aspect-square cursor-pointer overflow-hidden rounded-2xl border-2 border-transparent aria-pressed:border-brand-600">
-              <ProductVisual product={p} index={i} alt="" padding="sm" sizes="120px" />
+              <ProductVisual product={p} index={i} alt="" padding="sm" sizes="120px" bijschrift={false} />
             </button>
           ))}
         </div>
@@ -73,14 +74,16 @@ const title = `${p.naam} bestellen | Review Plus`;
 
     <div class="grid content-start gap-6">
       <div class="flex flex-wrap gap-2">
-        <p class="chip">Op voorraad · levering in {LEVERTIJD}</p>
+        <p class="chip">{leverLabel(p)}</p>
       </div>
       <h1 class="text-4xl md:text-5xl">{p.naam}</h1>
       <p class="text-lg leading-relaxed text-ink-soft">{p.samenvatting}</p>
       <PriceTag product={p} size="lg" />
 
       <div class="flex flex-wrap gap-3">
-        <a href="#bestellen" class="btn btn-primary btn-lg">Bestellen</a>
+        {p.opAanvraag
+          ? <a href="#aanvragen" class="btn btn-primary btn-lg">Vraag aan</a>
+          : <a href="#bestellen" class="btn btn-primary btn-lg">Bestellen</a>}
         <a href={brand.demoBookingUrl} class="btn btn-secondary btn-lg" data-track="demo_klik" data-track-plek="product">Plan een demo</a>
       </div>
 
@@ -96,9 +99,9 @@ const title = `${p.naam} bestellen | Review Plus`;
     <div>
       <h2 id="zo-werkt-het" class="text-3xl">Zo werkt het</h2>
       <ol class="mt-6 grid gap-4">
-        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">1</span><p class="text-ink-soft"><strong class="text-ink">Je klant tikt</strong> met de telefoon op de {isTotem ? 'totem' : 'kaart'}, of scant de QR-code.</p></li>
+        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">1</span><p class="text-ink-soft">{metNfc ? <><strong class="text-ink">Je klant tikt</strong> met de telefoon op de {p.extraEenheid}, of scant de QR-code.</> : <><strong class="text-ink">Je klant scant</strong> de QR-code op het kaartje met de telefoon.</>}</p></li>
         <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">2</span><p class="text-ink-soft"><strong class="text-ink">De reviewpagina opent direct</strong>, zonder app of zoeken.</p></li>
-        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">3</span><p class="text-ink-soft"><strong class="text-ink">De review staat online</strong> en jij ziet in Review Plus hoe vaak er getikt wordt.</p></li>
+        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">3</span><p class="text-ink-soft"><strong class="text-ink">Je klant geeft een beoordeling</strong> op jouw eigen reviewpagina.</p></li>
       </ol>
       {Content && <div class="prose-rp mt-6"><Content /></div>}
     </div>
@@ -117,7 +120,7 @@ const title = `${p.naam} bestellen | Review Plus`;
     )}
   </section>
 
-  <div class="container-rp py-8"><BestelForm product={p} /></div>
+  <div class="container-rp py-8">{p.opAanvraag ? <AanvraagForm product={p} /> : <BestelForm product={p} />}</div>
 
   <Faq items={p.faq} />
   <CtaBand

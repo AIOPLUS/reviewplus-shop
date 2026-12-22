@@ -3,14 +3,15 @@
  * Productfoto uit src/assets/products (AVIF/WebP met srcset via astro:assets).
  * - Uitgeknipte foto (transparant): op een zacht blauw podium met slagschaduw.
  * - Gewone foto: volledig zichtbaar op een achtergrond in de randkleur van de foto.
- * Zonder foto: eenvoudige SVG-illustratie.
+ * - Ontwerp in plaats van een foto (`voorbeeld` in het productbestand): met het bijschrift "Voorbeeld".
+ * Anders: eenvoudige SVG-illustratie.
  */
 import { Picture } from 'astro:assets';
 import type { Product } from '@/lib/catalog';
 import { edgeColor, isCutout, productImage } from '@/lib/images';
 
 interface Props {
-  product: Pick<Product, 'type' | 'naam' | 'afbeeldingen'>;
+  product: Pick<Product, 'type' | 'naam' | 'afbeeldingen'> & Partial<Pick<Product, 'voorbeeld'>>;
   index?: number;
   /** Direct een bestandsnaam kiezen in plaats van product.afbeeldingen[index]. */
   file?: string;
@@ -22,12 +23,14 @@ interface Props {
   padding?: 'sm' | 'md' | 'lg';
   /** Podium-achtergrond tonen achter een uitgeknipte foto (uit = transparant, bv. op een gekleurd blok). */
   stage?: boolean;
+  /** Bijschrift "Voorbeeld" bij een ontwerp; uit bij een miniatuur. */
+  bijschrift?: boolean;
   class?: string;
 }
 
 const {
   product, index = 0, file, alt, sizes = '(min-width: 1200px) 560px, (min-width: 810px) 45vw, 100vw', eager = false, fit = 'contain',
-  padding = 'md', stage = true, class: cls = '',
+  padding = 'md', stage = true, bijschrift = true, class: cls = '',
 } = Astro.props;
 
 const name = file ?? product.afbeeldingen[index];
@@ -43,6 +46,7 @@ const widths = img ? [400, 700, 1000, 1400].filter((w) => w <= img.width * 1.1) 
     <Picture src={img} alt={alt ?? product.naam} formats={['avif', 'webp']} widths={widths} sizes={sizes}
       loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} pictureAttributes={{ class: 'block h-full w-full' }}
       class="rp-cutout h-full w-full object-contain" />
+    {product.voorbeeld && bijschrift && <span class="absolute bottom-3 right-4 text-xs text-ink-soft">Voorbeeld</span>}
   </div>
 ) : img ? (
   <div class={`flex h-full w-full items-center justify-center ${cls}`} style={`background:${bg}`}>
