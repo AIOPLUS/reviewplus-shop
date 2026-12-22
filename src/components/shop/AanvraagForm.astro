@@ -1,0 +1,242 @@
+---
+/**
+ * Voorstel aanvragen voor een product op aanvraag (`opAanvraag` in het productbestand), zonder prijs en zonder betaling.
+ * Verstuurt `request_type: contact` met `lead_source: shop-aanvraag` naar de Make-webhook, dezelfde route als het contactformulier
+ * van de hoofdsite. Product, aantal en link staan leesbaar in `bericht`: de mail toont alleen dat veld (docs/LEAD-PAYLOAD.md).
+ */
+import { LEAD } from '@/config/site';
+import { brand } from '@/config/brand';
+import type { Product } from '@/lib/catalog';
+
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+/** Drukwerk gaat in vaste aantallen, de rest per stuk. */
+const oplages = p.type === 'visitekaartje' ? ['500', '1.000', '2.500'] : null;
+---
+<section id="aanvragen" class="scroll-mt-24" aria-labelledby="aanvragen-titel">
+  <div class="card grid justify-items-center gap-3 p-8 text-center md:p-12" data-aanvraag-klaar tabindex="-1" hidden>
+    <span class="grid size-14 place-items-center rounded-full bg-brand-100 text-2xl text-brand-600" aria-hidden="true">✓</span>
+    <h2 class="text-2xl md:text-3xl">Bedankt voor je aanvraag!</h2>
+    <p class="max-w-xl text-ink-soft">We reageren binnen één werkdag. Een kopie van je aanvraag staat in je mailbox.</p>
+  </div>
+
+  <form
+    class="card grid gap-6 p-5 md:p-8"
+    data-aanvraag
+    data-slug={p.slug}
+    data-naam={p.naam}
+    data-webhook={LEAD.webhookUrl}
+    data-turnstile={LEAD.turnstileSiteKey}
+    data-fallback-email={LEAD.fallbackEmail}
+    novalidate
+  >
+    <div>
+      <p class="chip w-fit">Op aanvraag</p>
+      <h2 id="aanvragen-titel" class="mt-3 text-2xl md:text-3xl">Vraag een voorstel aan</h2>
+      <p class="mt-2 max-w-2xl text-ink-soft">
+        Vul je gegevens in. We reageren binnen één werkdag. Daarna krijg je een voorstel met de prijs en de levertijd. Je zit nergens aan vast.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="field">
+        <label for="va-voornaam">Voornaam <span class="req" aria-hidden="true">*</span></label>
+        <input id="va-voornaam" name="voornaam" class="input" autocomplete="given-name" required aria-describedby="va-voornaam-msg" />
+        <p id="va-voornaam-msg" class="error"></p>
+      </div>
+      <div class="field">
+        <label for="va-achternaam">Achternaam <span class="req" aria-hidden="true">*</span></label>
+        <input id="va-achternaam" name="achternaam" class="input" autocomplete="family-name" required aria-describedby="va-achternaam-msg" />
+        <p id="va-achternaam-msg" class="error"></p>
+      </div>
+      <div class="field">
+        <label for="va-email">E-mailadres <span class="req" aria-hidden="true">*</span></label>
+        <input id="va-email" name="email" type="email" class="input" autocomplete="email" required aria-describedby="va-email-msg" />
+        <p id="va-email-msg" class="error"></p>
+      </div>
+      <div class="field content-start">
+        <label for="va-telefoon">Telefoonnummer</label>
+        <input id="va-telefoon" name="telefoon" type="tel" class="input" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for="va-bedrijf">Bedrijfsnaam <span class="req" aria-hidden="true">*</span></label>
+        <input id="va-bedrijf" name="bedrijf" class="input" autocomplete="organization" required aria-describedby="va-bedrijf-msg" />
+        <p id="va-bedrijf-msg" class="error"></p>
+      </div>
+      <div class="field">
+        <label for="va-aantal">Aantal <span class="req" aria-hidden="true">*</span></label>
+        {oplages ? (
+          <select id="va-aantal" name="aantal" class="input" required aria-describedby="va-aantal-msg">
+            {oplages.map((n) => <option value={n}>{n}</option>)}
+            <option value="anders">Anders, zie opmerking</option>
+          </select>
+        ) : (
+          <input id="va-aantal" name="aantal" type="number" min="1" step="1" inputmode="numeric" class="input" required aria-describedby="va-aantal-msg" />
+        )}
+        <p id="va-aantal-msg" class="error"></p>
+      </div>
+      <div class="field sm:col-span-2">
+        <label for="va-reviewlink">Link naar je reviewpagina</label>
+        <input id="va-reviewlink" name="reviewlink" type="url" class="input" autocomplete="off" aria-describedby="va-reviewlink-hint va-reviewlink-msg" />
+        <p id="va-reviewlink-hint" class="hint">Bijvoorbeeld je Google Bedrijfsprofiel. Weet je de link niet, laat dit dan leeg.</p>
+        <p id="va-reviewlink-msg" class="error"></p>
+      </div>
+      <div class="field sm:col-span-2">
+        <label for="va-opmerking">Opmerking</label>
+        <textarea id="va-opmerking" name="opmerking" rows="4" maxlength="2000" class="input" aria-describedby="va-opmerking-msg"></textarea>
+        <p id="va-opmerking-msg" class="error"></p>
+      </div>
+    </div>
+
+    <div class="hidden" aria-hidden="true">
+      <label for="va-hp">Laat dit veld leeg</label>
+      <input id="va-hp" name="hp_website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label class="check !font-normal">
+        <input type="checkbox" id="va-akkoord" name="akkoord" required aria-describedby="va-akkoord-msg" />
+        <span>
+          Ik ga akkoord met de{' '}
+          <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+          <span class="req" aria-hidden="true">*</span>
+        </span>
+      </label>
+      <p id="va-akkoord-msg" class="error"></p>
+    </div>
+
+    <div data-turnstile-slot class="min-h-[65px]" hidden={!LEAD.turnstileSiteKey}></div>
+
+    <button type="submit" class="btn btn-primary btn-lg w-full sm:w-fit">Verstuur aanvraag</button>
+    <p class="error" role="alert" data-aanvraag-fout></p>
+  </form>
+</section>
+
+<script>
+  import { track } from '@/lib/client/analytics';
+  import { normalizeUrl, validateEmail } from '@/lib/validation';
+
+  // Window.turnstile is gedeclareerd in lib/client/flow.ts.
+  const form = document.querySelector<HTMLFormElement>('[data-aanvraag]');
+  if (form) {
+    const d = form.dataset;
+    const veld = (naam: string) => form.elements.namedItem(naam) as HTMLInputElement;
+    const waarde = (naam: string) => veld(naam).value.trim();
+    const melding = (naam: string, tekst: string) => {
+      const el = veld(naam);
+      const msg = document.getElementById(`${el.id}-msg`);
+      if (msg) msg.textContent = tekst;
+      if (tekst) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+    };
+
+    // Turnstile pas laden als iemand het formulier gebruikt.
+    let widgetId: string | undefined;
+    let scriptBezig = false;
+    const laadTurnstile = () => {
+      const slot = form.querySelector<HTMLElement>('[data-turnstile-slot]');
+      if (!d.turnstile || !slot || widgetId !== undefined) return;
+      const render = () => {
+        if (window.turnstile && widgetId === undefined) {
+          widgetId = window.turnstile.render(slot, { sitekey: d.turnstile, language: 'nl', appearance: 'interaction-only', action: 'contact' });
+        }
+      };
+      if (window.turnstile) return render();
+      if (scriptBezig) return;
+      scriptBezig = true;
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = render;
+      s.onerror = () => { scriptBezig = false; };
+      document.head.append(s);
+    };
+    form.addEventListener('focusin', laadTurnstile, { once: true });
+    form.addEventListener('input', (e) => {
+      const naam = (e.target as HTMLInputElement).name;
+      if (naam && naam !== 'hp_website') melding(naam, '');
+      // De melding bij "Anders" staat bij de opmerking: weg zodra er weer een vast aantal gekozen is.
+      if (naam === 'aantal') melding('opmerking', '');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fout = form.querySelector<HTMLElement>('[data-aanvraag-fout]')!;
+      fout.textContent = '';
+      if (waarde('hp_website')) return;
+
+      let eerste = null as HTMLElement | null;
+      const controleer = (naam: string, ok: boolean, tekst: string) => {
+        melding(naam, ok ? '' : tekst);
+        if (!ok) eerste ??= veld(naam);
+      };
+      const aantal = waarde('aantal');
+      const vast = veld('aantal').tagName === 'SELECT';
+      const email = validateEmail(waarde('email'));
+      const link = normalizeUrl(waarde('reviewlink'));
+      controleer('voornaam', !!waarde('voornaam'), 'Vul je voornaam in.');
+      controleer('achternaam', !!waarde('achternaam'), 'Vul je achternaam in.');
+      controleer('email', email.ok, email.error ?? 'Vul een geldig e-mailadres in.');
+      controleer('bedrijf', !!waarde('bedrijf'), 'Vul je bedrijfsnaam in.');
+      controleer('aantal', vast || /^[1-9]\d{0,5}$/.test(aantal), 'Vul een aantal in vanaf 1.');
+      controleer('reviewlink', link.ok, link.error ?? 'Dit lijkt geen geldige link.');
+      controleer('opmerking', aantal !== 'anders' || !!waarde('opmerking'), 'Vul hier in hoeveel je er wilt.');
+      controleer('akkoord', veld('akkoord').checked, 'Ga akkoord met de privacyverklaring.');
+      if (eerste) return eerste.focus();
+
+      const knop = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      knop.disabled = true;
+      knop.textContent = 'Bezig met versturen…';
+      try {
+        if (!d.webhook) throw new Error('webhook');
+        laadTurnstile();
+        let token: string | null = null;
+        if (d.turnstile) {
+          for (let i = 0; i < 20 && !token; i++) {
+            token = window.turnstile?.getResponse(widgetId) || null;
+            if (!token) await new Promise((r) => setTimeout(r, 300));
+          }
+          if (!token) throw new Error('turnstile');
+        }
+        const bericht = [
+          `Aanvraag voor een voorstel: ${d.naam}`,
+          `Aantal: ${aantal === 'anders' ? 'anders, zie opmerking' : aantal}`,
+          `Link naar reviewpagina: ${link.value || 'niet ingevuld'}`,
+          ...(waarde('opmerking') ? ['', 'Opmerking:', waarde('opmerking')] : []),
+        ].join('\n');
+        const res = await fetch(d.webhook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            request_type: 'contact',
+            lead_source: 'shop-aanvraag',
+            submitted_at: new Date().toISOString(),
+            pagina: location.href.split('#')[0],
+            contact: { voornaam: waarde('voornaam'), achternaam: waarde('achternaam'), email: email.value, telefoon: waarde('telefoon') },
+            bedrijf: { naam: waarde('bedrijf') },
+            plan: null,
+            bericht,
+            turnstile_token: token,
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        track('voorstel_aangevraagd', { product: d.slug ?? '' });
+        form.hidden = true;
+        const klaar = document.querySelector<HTMLElement>('[data-aanvraag-klaar]')!;
+        klaar.hidden = false;
+        klaar.focus();
+      } catch (err) {
+        window.turnstile?.reset(widgetId);
+        fout.textContent =
+          err instanceof Error && err.message === 'turnstile'
+            ? 'De beveiligingscontrole is nog niet afgerond. Staat er een vakje "Ik ben geen robot"? Vink het aan en klik daarna opnieuw op versturen.'
+            : `Versturen is niet gelukt. Probeer het opnieuw of mail naar ${d.fallbackEmail}.`;
+      } finally {
+        knop.disabled = false;
+        knop.textContent = 'Verstuur aanvraag';
+      }
+    });
+  }
+</script>

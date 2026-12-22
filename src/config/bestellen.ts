@@ -4,5 +4,5 @@
  */
 export const BESTELVOORWAARDEN_VERSIE = '2026-12-10.2';
 
-/** Levertijd na betaling (besluit Jordan 10-12-2026). */
+/** Levertijd na betaling (besluit Jordan 10-12-2026). Geldt niet voor producten met een eigen `levering` (visitekaartjes). */
 export const LEVERTIJD = '1 tot 3 werkdagen';

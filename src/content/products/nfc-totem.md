@@ -25,7 +25,7 @@ voordelen:
   - Valt op bij de balie, kassa of op tafel
   - Klant tikt of scant en staat direct op je reviewpagina
   - Werkt zonder app, met NFC én QR-code
-  - Levering in 1 tot 3 werkdagen, gratis verzonden in Nederland en België
+  - Verzonden binnen 1 tot 3 werkdagen, gratis in Nederland en België
 afbeeldingen: [totem-standaard-uitgeknipt.webp, totem-ontwerp.png]
 afbeeldingAlts:
   - "Review Plus NFC-totem: L-vormige acrylaat tafelstandaard met \"Laat je review achter\", vijf sterren en \"Tap. Review.\""

@@ -1,9 +1,9 @@
 ---
-/** Productkaart voor de los te koop NFC-kaarten en totems (sinds 10-12-2026; de gratis actie is op 1-12-2026 verlopen). */
+/** Productkaart: direct te bestellen (sinds 10-12-2026; de gratis actie is op 1-12-2026 verlopen) of op aanvraag (`opAanvraag`). */
 import ProductVisual from './ProductVisual.astro';
 import PriceTag from './PriceTag.astro';
 import { url } from '@/lib/url';
-import type { Product } from '@/lib/catalog';
+import { voorraadLabel, type Product } from '@/lib/catalog';
 
 interface Props {
   product: Product;
@@ -15,8 +15,8 @@ const statusLabel = { beschikbaar: '', binnenkort: 'Binnenkort', uitverkocht: 'T
 ---
 <article class="card flex flex-col overflow-hidden">
   <a href={url(`/${p.slug}`)} class="relative block aspect-[4/3] overflow-hidden" tabindex="-1" aria-hidden="true">
-    <ProductVisual product={p} alt={p.afbeeldingAlts[0]} sizes="(min-width: 810px) 45vw, 100vw" />
-    <span class="chip absolute left-4 top-4 !bg-white shadow-sm">Op voorraad</span>
+    <ProductVisual product={p} alt={p.afbeeldingAlts[0]} sizes="(min-width: 810px) 45vw, 100vw" padding={p.type === 'visitekaartje' ? 'lg' : 'md'} />
+    <span class="chip absolute left-4 top-4 !bg-white shadow-sm">{voorraadLabel(p)}</span>
   </a>
   <div class="flex flex-1 flex-col gap-4 p-6">
     <div class="grid gap-2">
@@ -26,7 +26,9 @@ const statusLabel = { beschikbaar: '', binnenkort: 'Binnenkort', uitverkocht: 'T
     <PriceTag product={p} />
     {statusLabel && <p class="chip w-fit !bg-warning-bg !text-warning">{statusLabel}</p>}
     <div class="mt-auto flex flex-wrap gap-2 pt-2">
-      <a href={`${url(`/${p.slug}`)}#bestellen`} class="btn btn-primary">Bestellen</a>
+      {p.opAanvraag
+        ? <a href={`${url(`/${p.slug}`)}#aanvragen`} class="btn btn-primary">Vraag aan<span class="sr-only">: {p.naam}</span></a>
+        : <a href={`${url(`/${p.slug}`)}#bestellen`} class="btn btn-primary">Bestellen</a>}
       <a href={url(`/${p.slug}`)} class="btn btn-ghost">Meer info<span class="sr-only"> over {p.naam}</span></a>
     </div>
   </div>

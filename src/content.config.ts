@@ -13,7 +13,7 @@ const products = defineCollection({
     korteOmschrijving: z.string(),
     /** 40–60 woorden antwoord-eerst tekst bovenaan de productpagina. */
     samenvatting: z.string(),
-    type: z.enum(['kaartenset', 'totem', 'losse-kaart', 'bundel']),
+    type: z.enum(['kaartenset', 'totem', 'losse-kaart', 'bundel', 'sticker', 'hanger', 'visitekaartje']),
     /** Prijs van het gratis aanbod (0 = gratis). */
     prijs: z.number().min(0),
     /** Reguliere waarde, doorgestreept getoond bij gratis producten. */
@@ -27,6 +27,20 @@ const products = defineCollection({
     /** Eenheid van een extra (bv. "kaart" bij de kaartenset). */
     extraEenheid: z.string(),
     maxExtra: z.number().int().min(0).default(50),
+    /** Verkoop per set: aantal stuks in een set. De prijs staat dan overal als "€ 50 per 500 stuks". */
+    setVan: z.number().int().positive().optional(),
+    /** Kleine regel onder de prijs, bijvoorbeeld de prijs per stuk. */
+    prijsKlein: z.string().optional(),
+    /** Eigen leverregel voor maatwerk. Zonder deze regel geldt de vaste levertijd (LEVERTIJD in config/bestellen.ts). */
+    levering: z.string().optional(),
+    /**
+     * Op aanvraag: geen prijs, voorraad, levertijd of bestelknop, maar een formulier voor een voorstel (AanvraagForm). Het product staat
+     * dan ook niet in /products.json. Regel weg of `false` = weer direct te bestellen, met de prijs en de teksten van het product zelf.
+     * Wat er dan verder nog moet gebeuren: docs/BESTELLEN.md.
+     */
+    opAanvraag: z.boolean().default(false),
+    /** Teksten die de samenvatting en de FAQ vervangen zolang het product op aanvraag is. */
+    aanvraag: z.object({ samenvatting: z.string(), faq }).optional(),
     platformen: z.array(z.string()),
     specs: z.object({
       afmeting: z.string(),
@@ -39,6 +53,8 @@ const products = defineCollection({
     afbeeldingen: z.array(z.string()).default([]),
     /** Beschrijving per afbeelding (alt-tekst), zelfde volgorde als afbeeldingen. */
     afbeeldingAlts: z.array(z.string()).default([]),
+    /** De afbeeldingen zijn ontwerpen, geen foto's: de shop zet er "Voorbeeld" bij. */
+    voorbeeld: z.boolean().default(false),
     status: z.enum(['beschikbaar', 'binnenkort', 'uitverkocht']),
     volgorde: z.number().default(0),
     faq,

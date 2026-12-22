@@ -7,9 +7,9 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProductCard from '@/components/shop/ProductCard.astro';
 import { brand } from '@/config/brand';
-import { getProducts } from '@/lib/catalog';
+import { getProducts, isTeBestellen } from '@/lib/catalog';
 
-const products = (await getProducts()).filter((p) => p.prijs > 0);
+const products = (await getProducts()).filter(isTeBestellen);
 ---
 <BaseLayout
   title="De gratis actie is afgelopen | Review Plus Shop"
