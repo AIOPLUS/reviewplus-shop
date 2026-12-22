@@ -26,7 +26,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const set = products.find((p) => p.type === 'kaartenset');
   const setImage = set?.afbeeldingen[0] ?? '';
   const paths: { params: { slug: string }; props: Og }[] = [
-    { params: { slug: 'shop' }, props: { title: '50% korting op Review Plus Online', sub: 'NFC-reviewkaarten, totems en de live reviewteller · NL & BE', badge: 'Review Plus Shop', image: setImage } },
+    { params: { slug: 'shop' }, props: { title: '50% korting op Review Plus Online', sub: 'NFC-reviewkaarten, totems\nen de live reviewteller · NL & BE', badge: 'Review Plus Shop', image: setImage } },
   ];
   for (const p of products) {
     paths.push({
