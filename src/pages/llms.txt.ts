@@ -1,24 +1,28 @@
 import type { APIRoute } from 'astro';
-import { getProducts, getTellers, prijsDelen, tellerPrijsLabel, type Product } from '@/lib/catalog';
+import { getProducts, getTellers, prijsDelen, tellerPrijsLabel } from '@/lib/catalog';
 import { PLATFORMEN, platformStijl } from '@/lib/reviewplatformen';
 import { absoluteUrl } from '@/lib/url';
 import { brand } from '@/config/brand';
+import { formatPrice } from '@/lib/format';
 import { PRICE_NOTE } from '@/config/site';
 import { LEVERTIJD } from '@/config/bestellen';
 import { actie, actiePlannen } from '@/config/actie';
 
 /** Sinds 10-12-2026: actie op Review Plus Online, losse verkoop van NFC-kaarten en totems; de gratis NFC-actie is op 1-12-2026 verlopen. */
 export const GET: APIRoute = async () => {
-  const [products, tellers] = await Promise.all([getProducts(), getTellers()]);
+  const [alles, tellers] = await Promise.all([getProducts(), getTellers()]);
+  const products = alles.filter((p) => !p.levering);
+  // Maatwerk (visitekaartjes) heeft geen vaste levertijd en staat daarom apart.
+  const maatwerkLines = alles
+    .filter((p) => p.levering)
+    .map((p) => `- [${p.naam}](${absoluteUrl(`/${p.slug}`)}): ${prijsDelen(p).bedrag} ${prijsDelen(p).per} (${PRICE_NOTE}), max. ${p.maxExtra} sets per bestelling. ${p.korteOmschrijving} ${p.levering}.`);
   const tellerLines = tellers.map(
     (t) =>
       `- [${t.naam}](${absoluteUrl(`/${t.slug}`)}): ${t.kort} 5 of 7 cijfers. ${tellerPrijsLabel(t)} excl. btw; pre-order met betaling vooraf via Mollie, levering: datum volgt. Voorwaarden: ${absoluteUrl('/pre-ordervoorwaarden')}. Per platform: ${PLATFORMEN.map((p) => `[${p}](${absoluteUrl(`/reviewteller/${platformStijl[p].slug}`)})`).join(', ')}.`,
   );
-  const regel = (p: Product) => `- [${p.naam}](${absoluteUrl(`/${p.slug}`)}): ${prijsDelen(p).bedrag} ${prijsDelen(p).per} (${PRICE_NOTE}), max. ${p.maxExtra}${p.setVan ? ' sets' : ''} per bestelling.`;
-  const teKoop = products.filter((p) => p.prijs > 0);
-  const productLines = teKoop.filter((p) => !p.levering).map(regel);
-  // Maatwerk heeft geen vaste levertijd en staat daarom apart.
-  const maatwerkLines = teKoop.filter((p) => p.levering).map((p) => `${regel(p)} ${p.korteOmschrijving} ${p.levering}.`);
+  const productLines = products
+    .filter((p) => p.prijs > 0)
+    .map((p) => `- [${p.naam}](${absoluteUrl(`/${p.slug}`)}): ${formatPrice(p.prijs)} per ${p.extraEenheid} (${PRICE_NOTE}), max. ${p.maxExtra} per bestelling.`);
   const planLines = actiePlannen.map((p) => `- ${p.looptijd}: € ${p.jaar} per maand bij jaarlijks betalen (normaal € ${p.kwartaal} per maand, per kwartaal betaald), excl. btw. Gratis: ${p.pakket}.`);
   const body = `# ${brand.name} Shop
 
