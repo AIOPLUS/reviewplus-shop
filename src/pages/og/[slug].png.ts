@@ -160,10 +160,11 @@ export const GET: APIRoute = async ({ props }) => {
       .resize(PHOTO.w - pad * 2, PHOTO.h - pad * 2, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png()
       .toBuffer();
-    const shadow = await sharp(photo).ensureAlpha().extractChannel(3).blur(14).linear(0.22, 0).toBuffer();
-    const { width: sw = 0, height: sh = 0 } = await sharp(photo).metadata();
-    const shadowRgba = await sharp({ create: { width: sw, height: sh, channels: 3, background: '#0f1d44' } }).joinChannel(shadow).png().toBuffer();
-    layers.push({ input: shadowRgba, left: PHOTO.x + pad, top: PHOTO.y + pad + 14 });
+    // De vorm eerst apart opslaan (sharp past linear niet toe op een alfakanaal) en ruimte eromheen geven, anders kapt de vervaging af.
+    const vorm = await sharp(photo).ensureAlpha().extractChannel(3).png().toBuffer();
+    const shadow = await sharp(vorm).extend({ top: pad, bottom: pad, left: pad, right: pad, background: '#000' }).blur(14).linear(0.22, 0).toColourspace('b-w').png().toBuffer();
+    const shadowRgba = await sharp({ create: { width: PHOTO.w, height: PHOTO.h, channels: 3, background: '#0f1d44' } }).joinChannel(shadow).png().toBuffer();
+    layers.push({ input: shadowRgba, left: PHOTO.x, top: PHOTO.y + 14 });
     layers.push({ input: photo, left: PHOTO.x + pad, top: PHOTO.y + pad });
   }
   const png = await sharp(Buffer.from(svg)).composite(layers).png({ compressionLevel: 9 }).toBuffer();

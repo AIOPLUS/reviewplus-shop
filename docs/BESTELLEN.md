@@ -43,7 +43,7 @@ Sticker, hanger en QR-visitekaartjes zijn op aanvraag (besluit Jordan 22-12-2026
 
 1. Volg eerst de stap "Nieuw product in de shop" in `docs/make/MAKE-SCENARIO.md` (`AIOPLUS/reviewplus`).
 2. Controleer de bewaarde prijs, teksten en levertijd in het productbestand en zet `opAanvraag` op `false`.
-3. Neem het product op in `/bestelvoorwaarden` en geef die een nieuwe versie (`src/config/bestellen.ts`). Een eerdere tekst met alle vijf producten staat in commit `8a320fe`, ook met de regels voor drukwerk (voorbeeld, akkoord en annuleren).
+3. Neem het product op in `/bestelvoorwaarden` en geef die een nieuwe versie (`src/config/bestellen.ts`). Een eerdere tekst met alle vijf producten staat in commit `8a320fe` (PR #12), ook met de regels voor drukwerk (voorbeeld, akkoord en annuleren).
 4. Werk de algemene vraag over op aanvraag bij in `src/config/shop-content.ts`, en de regel "Op aanvraag in onze shop." op `/features` van de hoofdsite.
 5. Alleen QR-visitekaartjes: vraag de klant na de bestelling om naam, gegevens en logo, stuur een voorbeeld met de leverdatum en laat pas drukken na akkoord van de klant.
 
