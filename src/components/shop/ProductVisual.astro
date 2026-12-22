@@ -3,11 +3,13 @@
  * Productfoto uit src/assets/products (AVIF/WebP met srcset via astro:assets).
  * - Uitgeknipte foto (transparant): op een zacht blauw podium met slagschaduw.
  * - Gewone foto: volledig zichtbaar op een achtergrond in de randkleur van de foto.
- * Zonder foto: eenvoudige SVG-illustratie.
+ * - Nog geen foto (sticker, hanger): tekening op hetzelfde podium, met het bijschrift "Voorbeeld".
+ * Anders: eenvoudige SVG-illustratie.
  */
 import { Picture } from 'astro:assets';
 import type { Product } from '@/lib/catalog';
 import { edgeColor, isCutout, productImage } from '@/lib/images';
+import { productTekening } from '@/lib/productTekening';
 
 interface Props {
   product: Pick<Product, 'type' | 'naam' | 'afbeeldingen'>;
@@ -36,6 +38,7 @@ const cutout = img && name ? await isCutout(name) : false;
 const bg = img && name && !cutout ? await edgeColor(name) : undefined;
 const pad = { sm: 'p-[4%]', md: 'p-[8%]', lg: 'p-[12%]' }[padding];
 const isTotem = product.type === 'totem';
+const tekening = img ? undefined : productTekening(product.type);
 const widths = img ? [400, 700, 1000, 1400].filter((w) => w <= img.width * 1.1) : [];
 ---
 {img && cutout ? (
@@ -49,6 +52,11 @@ const widths = img ? [400, 700, 1000, 1400].filter((w) => w <= img.width * 1.1) 
     <Picture src={img} alt={alt ?? product.naam} formats={['avif', 'webp']} widths={widths} sizes={sizes}
       loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} pictureAttributes={{ class: 'block h-full w-full' }}
       class={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`} />
+  </div>
+) : tekening ? (
+  <div class={`rp-stage flex h-full w-full items-center justify-center ${stage ? '' : 'rp-stage--bare'} ${pad} ${cls}`}>
+    <svg viewBox={`0 0 ${tekening.w} ${tekening.h}`} role="img" aria-label={alt ?? `Tekening: ${product.naam}`} class="rp-cutout h-full w-full" set:html={tekening.body} />
+    <span class="absolute bottom-3 right-4 text-xs text-ink-soft">Voorbeeld</span>
   </div>
 ) : isTotem ? (
   <svg viewBox="0 0 400 300" role="img" aria-label={`Illustratie: ${product.naam}`} class={`h-full w-full ${cls}`}>

@@ -13,7 +13,7 @@ const products = defineCollection({
     korteOmschrijving: z.string(),
     /** 40–60 woorden antwoord-eerst tekst bovenaan de productpagina. */
     samenvatting: z.string(),
-    type: z.enum(['kaartenset', 'totem', 'losse-kaart', 'bundel']),
+    type: z.enum(['kaartenset', 'totem', 'losse-kaart', 'bundel', 'sticker', 'hanger', 'visitekaartje']),
     /** Prijs van het gratis aanbod (0 = gratis). */
     prijs: z.number().min(0),
     /** Reguliere waarde, doorgestreept getoond bij gratis producten. */

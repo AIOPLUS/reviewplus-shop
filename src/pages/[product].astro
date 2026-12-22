@@ -24,7 +24,6 @@ interface Props {
 const { product: p } = Astro.props;
 const entry = await getEntry('products', p.slug);
 const { Content } = entry ? await render(entry) : { Content: null };
-const isTotem = p.type === 'totem';
 const specs = visibleSpecs(p);
 const ogImage = `/og/${p.slug}.png`;
 // Sinds 10-12-2026 los te koop (de gratis actie is op 1-12-2026 verlopen).
@@ -96,7 +95,7 @@ const title = `${p.naam} bestellen | Review Plus`;
     <div>
       <h2 id="zo-werkt-het" class="text-3xl">Zo werkt het</h2>
       <ol class="mt-6 grid gap-4">
-        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">1</span><p class="text-ink-soft"><strong class="text-ink">Je klant tikt</strong> met de telefoon op de {isTotem ? 'totem' : 'kaart'}, of scant de QR-code.</p></li>
+        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">1</span><p class="text-ink-soft"><strong class="text-ink">Je klant tikt</strong> met de telefoon op de {p.extraEenheid}, of scant de QR-code.</p></li>
         <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">2</span><p class="text-ink-soft"><strong class="text-ink">De reviewpagina opent direct</strong>, zonder app of zoeken.</p></li>
         <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">3</span><p class="text-ink-soft"><strong class="text-ink">De review staat online</strong> en jij ziet in Review Plus hoe vaak er getikt wordt.</p></li>
       </ol>

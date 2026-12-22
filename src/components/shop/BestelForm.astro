@@ -1,7 +1,7 @@
 ---
 /**
- * Bestellen van losse NFC-kaarten of totems, direct betalen via Mollie (sinds 10-12-2026). Verstuurt `request_type: preorder`
- * met `product.slug` = nfc-kaartenset of nfc-totem en `product.variant` = stuk naar de Make-webhook (route "Pre-order", zie
+ * Bestellen van losse NFC-producten (kaarten, totems, stickers, hangers), direct betalen via Mollie (sinds 10-12-2026). Verstuurt `request_type: preorder`
+ * met `product.slug` = de slug van het product en `product.variant` = stuk naar de Make-webhook (route "Pre-order", zie
  * docs/BESTELLEN.md). Make rekent het bedrag zelf opnieuw uit uit /products.json en antwoordt met `checkoutUrl`. Na betalen of
  * annuleren komt de klant terug op de productpagina (?status=betaald of ?status=geannuleerd, #bestellen).
  */
@@ -9,13 +9,13 @@ import { LEAD } from '@/config/site';
 import { brand } from '@/config/brand';
 import { BESTELVOORWAARDEN_VERSIE, LEVERTIJD } from '@/config/bestellen';
 import { url } from '@/lib/url';
-import type { Product } from '@/lib/catalog';
+import { meervoudVan, type Product } from '@/lib/catalog';
 
 interface Props {
   product: Product;
 }
 const { product: p } = Astro.props;
-const meervoud = p.extraEenheid === 'kaart' ? 'kaarten' : 'totems';
+const meervoud = meervoudVan(p);
 const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 ---
 <section id="bestellen" class="scroll-mt-24" aria-labelledby="bestellen-titel">
@@ -167,8 +167,8 @@ const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDi
       <label class="check !font-normal">
         <input type="checkbox" id="bs-akkoord" name="akkoord" required aria-describedby="bs-akkoord-msg" />
         <span>
-          Ik bestel namens een bedrijf en ga akkoord met de
-          <a class="text-brand-600 underline" href={url('/bestelvoorwaarden')} target="_blank">bestelvoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
+          Ik bestel namens een bedrijf en ga akkoord met de{' '}
+          <a class="text-brand-600 underline" href={url('/bestelvoorwaarden')} target="_blank">bestelvoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>{' '}
           en de <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
           <span class="req" aria-hidden="true">*</span>
         </span>

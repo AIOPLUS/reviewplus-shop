@@ -13,7 +13,7 @@ import http from 'node:http';
 import { writeFileSync } from 'node:fs';
 
 const PORT = Number(process.env.PORT || 8787);
-const PRICES = { 'nfc-kaartenset': 9.95, 'nfc-totem': 24.95 };
+const PRICES = { 'nfc-kaartenset': 9.95, 'nfc-totem': 24.95, 'nfc-sticker': 7.95, 'nfc-hanger': 12.95 };
 const payments = new Map();
 let remaining = 1000; // voorraadteller (zoals scenario F in Make)
 

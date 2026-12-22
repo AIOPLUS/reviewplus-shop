@@ -21,17 +21,17 @@ export const GET: APIRoute = async () => {
   const planLines = actiePlannen.map((p) => `- ${p.looptijd}: € ${p.jaar} per maand bij jaarlijks betalen (normaal € ${p.kwartaal} per maand, per kwartaal betaald), excl. btw. Gratis: ${p.pakket}.`);
   const body = `# ${brand.name} Shop
 
-> ${brand.name} is reputatiemanagement-software uit Nederland. In deze shop bestellen bedrijven in Nederland en België NFC-reviewkaarten en NFC-totems waarmee klanten met één tik een review achterlaten, en de live reviewteller (pre-order).
+> ${brand.name} is reputatiemanagement-software uit Nederland. In deze shop bestellen bedrijven in Nederland en België NFC-reviewkaarten, NFC-totems, NFC-stickers en NFC-hangers waarmee klanten met één tik een review achterlaten, en de live reviewteller (pre-order).
 
 ## ${actie.naamDecember} (t/m 31 december 2026, daarna "${actie.naamDaarna}")
 ${actie.korting} korting op Review Plus Online bij jaarlijks betalen:
 ${planLines.join('\n')}
 Plannen: ${brand.mainSiteUrl}/plans
 
-## NFC-kaarten en totems (direct betalen via Mollie)
+## NFC-kaarten, totems, stickers en hangers (direct betalen via Mollie)
 ${productLines.join('\n')}
 - Verzending naar Nederland en België gratis, levering in ${LEVERTIJD}. Voorwaarden: ${absoluteUrl('/bestelvoorwaarden')}
-- NFC-kaarten en totems zijn alleen verkrijgbaar in het standaard Review Plus-ontwerp.
+- NFC-kaarten, totems, stickers en hangers zijn alleen verkrijgbaar in het standaard Review Plus-ontwerp.
 
 ## Pre-order
 ${tellerLines.join('\n')}

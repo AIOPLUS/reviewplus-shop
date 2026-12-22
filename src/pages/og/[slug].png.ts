@@ -6,6 +6,7 @@ import { brandIcon } from '@/lib/icons';
 import { PLATFORMEN, platformStijl, type ReviewPlatform } from '@/lib/reviewplatformen';
 import { scoreTekens } from '@/lib/tellerscore';
 import { formatPrice } from '@/lib/format';
+import { productTekening } from '@/lib/productTekening';
 
 /**
  * Open Graph-afbeeldingen (1200×630) per product en sectorpagina, bij het builden gegenereerd met de productfoto.
@@ -13,10 +14,13 @@ import { formatPrice } from '@/lib/format';
  */
 type Og = {
   title: string;
+  /** Een "\n" begint een nieuwe regel (past naast het beeldvlak tot ongeveer 44 tekens). */
   sub: string;
   badge: string;
   image: string;
   teller?: ReviewPlatform;
+  /** Producttype met een tekening, zolang er geen foto is. */
+  tekening?: string;
 };
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -31,9 +35,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
       params: { slug: p.slug },
       props: {
         title: p.naam,
-        sub: `${formatPrice(p.prijs)} per ${p.extraEenheid} excl. btw · gratis verzonden in NL & BE`,
+        sub: `${formatPrice(p.prijs)} per ${p.extraEenheid} excl. btw\nGratis verzonden in NL & BE`,
         badge: 'Op voorraad',
         image: p.afbeeldingen[0] ?? '',
+        tekening: p.afbeeldingen.length ? undefined : p.type,
       },
     });
   }
@@ -107,6 +112,20 @@ function tellerSvg(platform: ReviewPlatform): string {
   );
 }
 
+/** Tekening van een product zonder foto, passend op het vlak rechts, met het bijschrift "Voorbeeld". */
+function tekeningSvg(type: string): string {
+  const t = productTekening(type);
+  if (!t) return '';
+  const pad = 56;
+  const schaal = Math.min((PHOTO.w - pad * 2) / t.w, (PHOTO.h - pad * 2) / t.h);
+  const x = PHOTO.x + (PHOTO.w - t.w * schaal) / 2;
+  const y = PHOTO.y + (PHOTO.h - t.h * schaal) / 2;
+  return (
+    `<g transform="translate(${x} ${y}) scale(${schaal})">${t.body}</g>` +
+    `<text x="${PHOTO.x + PHOTO.w - 24}" y="${PHOTO.y + PHOTO.h - 20}" font-family="Poppins, Arial, sans-serif" font-size="18" fill="#4b5563" text-anchor="end">Voorbeeld</text>`
+  );
+}
+
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 function wrap(text: string, max: number): string[] {
@@ -127,7 +146,7 @@ const LOGO = '<path d="M0 0H386V410A386 410 0 0 1 0 0Z"/><rect x="520" width="38
 const PHOTO = { x: 700, y: 60, w: 440, h: 510, r: 32 };
 
 export const GET: APIRoute = async ({ props }) => {
-  const { title, sub, badge, image, teller } = props as Og;
+  const { title, sub, badge, image, teller, tekening } = props as Og;
   const lines = wrap(title, 17);
   const titleY = 285;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -143,9 +162,10 @@ export const GET: APIRoute = async ({ props }) => {
   <rect x="80" y="150" rx="22" ry="22" width="${Math.max(120, badge.length * 15 + 44)}" height="44" fill="#EFF4FF"/>
   <text x="102" y="180" font-family="Poppins, Arial, sans-serif" font-size="22" font-weight="600" fill="#1818FF">${esc(badge)}</text>
   ${lines.map((l, i) => `<text x="80" y="${titleY + i * 64}" font-family="Poppins, Arial, sans-serif" font-size="54" font-weight="700" fill="#0f1d44">${esc(l)}</text>`).join('')}
-  <text x="80" y="${titleY + lines.length * 64 + 8}" font-family="Poppins, Arial, sans-serif" font-size="26" fill="#4b5563">${esc(sub)}</text>
+  ${sub.split('\n').map((l, i) => `<text x="80" y="${titleY + lines.length * 64 + 8 + i * 38}" font-family="Poppins, Arial, sans-serif" font-size="26" fill="#4b5563">${esc(l)}</text>`).join('')}
   <rect x="${PHOTO.x}" y="${PHOTO.y}" width="${PHOTO.w}" height="${PHOTO.h}" rx="${PHOTO.r}" fill="#EFF4FF"/>
   ${teller ? tellerSvg(teller) : ''}
+  ${tekening ? tekeningSvg(tekening) : ''}
 </svg>`;
 
   const layers: OverlayOptions[] = [];

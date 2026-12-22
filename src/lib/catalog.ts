@@ -13,6 +13,17 @@ export async function getSectors(): Promise<Sector[]> {
   return entries.map((e) => e.data);
 }
 
+const MEERVOUD: Record<string, string> = { kaart: 'kaarten', totem: 'totems', sticker: 'stickers', hanger: 'hangers', visitekaartje: 'visitekaartjes' };
+
+/** Meervoud van de eenheid van een product: "kaarten", "stickers". */
+export const meervoudVan = (p: Pick<Product, 'extraEenheid'>): string => MEERVOUD[p.extraEenheid] ?? `${p.extraEenheid}s`;
+
+/**
+ * Alleen de kaarten en de totem horen bij de oude gratis aanvraag. Make-route 1 en de aanvraagflow lezen `products` uit
+ * /products.json; nieuwe losse producten (sticker, hanger) staan daarom alleen onder `offerte_producten`.
+ */
+export const isAanvraagProduct = (p: Pick<Product, 'type'>): boolean => p.type === 'kaartenset' || p.type === 'totem';
+
 /** Publieke catalogus: gebruikt door /products.json (Make herberekent bedragen hieruit) en de aanvraagflow. */
 export interface PublicProduct {
   slug: string;
@@ -47,7 +58,7 @@ export function toPublic(p: Product): PublicProduct {
 }
 
 /**
- * Losse verkoop van NFC-kaarten en totems (sinds 10-12-2026): ook onder `offerte_producten` in /products.json, met één
+ * Losse verkoop van NFC-kaarten en totems (sinds 10-12-2026), stickers en hangers: ook onder `offerte_producten` in /products.json, met één
  * variant `stuk`. De Make-route Pre-order zoekt de prijs op slug en variant (zie docs/BESTELLEN.md).
  */
 export function bestelPubliek(p: Product) {
