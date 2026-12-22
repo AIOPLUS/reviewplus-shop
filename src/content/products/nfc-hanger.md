@@ -13,6 +13,19 @@ maxPerBedrijf: 50
 prijsExtra: 12.95
 extraEenheid: hanger
 maxExtra: 50
+# Op aanvraag (besluit Jordan 22-12-2026). Deze regel op false zet de prijs, de teksten en het bestellen hierboven en hieronder weer aan; zie docs/BESTELLEN.md.
+opAanvraag: true
+aanvraag:
+  samenvatting: De NFC-reviewhanger van Review Plus heeft een NFC-chip en een QR-code. Je hangt hem aan een deurklink, een spiegel of een rek. Klanten tikken erop met hun telefoon of scannen de code en komen direct op jouw reviewpagina.
+  faq:
+    - vraag: Wat kost het?
+      antwoord: De prijs is op aanvraag. Vul het formulier in, dan mailen we je een voorstel met de prijs en de levertijd. Je beslist daarna pas.
+    - vraag: Zit ik ergens aan vast als ik een voorstel aanvraag?
+      antwoord: Nee. We maken en versturen pas iets als jij akkoord geeft op het voorstel.
+    - vraag: Werkt een NFC-hanger met iedere telefoon?
+      antwoord: Vrijwel alle moderne iPhones en Android-telefoons lezen NFC zonder app. Voor telefoons zonder NFC staat er ook een QR-code op de hanger.
+    - vraag: Naar welke reviewpagina verwijst de hanger?
+      antwoord: Naar jouw eigen reviewpagina, bijvoorbeeld je Google Bedrijfsprofiel. Zet de link in je aanvraag, dan koppelen wij de hangers eraan.
 platformen: [Google, Trustpilot, Facebook, Tripadvisor]
 specs:
   afmeting: TODO # Jordan levert afmeting aan
@@ -25,10 +38,11 @@ voordelen:
   - NFC én QR-code, dus voor elke moderne telefoon
   - Gekoppeld aan jouw eigen reviewpagina
   - Werkt zonder app
-# Nog geen productfoto: de site toont een tekening met het bijschrift "Voorbeeld" (src/lib/productTekening.ts).
-afbeeldingen: []
+# Goedgekeurde ontwerpen (22-12-2026), nog geen foto's: de site zet er "Voorbeeld" bij.
+voorbeeld: true
+afbeeldingen: [hanger-ontwerp.png]
 afbeeldingAlts:
-  - "Tekening van een Review Plus NFC-reviewhanger aan een deurknop, met NFC-teken, de tekst \"Hoe was het?\" en een QR-code"
+  - "Ontwerp van de Review Plus NFC-reviewhanger met een rond gat, \"Laat je review achter.\", vijf sterren, een QR-code en \"Tik of scan.\""
 status: beschikbaar
 volgorde: 4
 faq:

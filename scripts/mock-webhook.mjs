@@ -26,6 +26,7 @@ const cors = {
 function validate(p) {
   const errors = [];
   if (p.request_type === 'nieuwsbrief') return p.email ? [] : ['email ontbreekt'];
+  if (p.request_type === 'contact') return ['voornaam', 'achternaam', 'email'].filter((k) => !p.contact?.[k]).concat(p.bericht ? [] : ['bericht']).map((k) => `${k} ontbreekt`);
   for (const k of ['lead_ref', 'bedrijf', 'contact', 'bezorgadres', 'producten', 'toestemming']) if (!p[k]) errors.push(`${k} ontbreekt`);
   if (p.bedrijf?.bedrijfsnummer_type === 'kvk' && !/^\d{8}$/.test(p.bedrijf.bedrijfsnummer)) errors.push('kvk ongeldig');
   if (p.bedrijf?.bedrijfsnummer_type === 'kbo' && !/^[01]\d{3}\.\d{3}\.\d{3}$/.test(p.bedrijf.bedrijfsnummer)) errors.push('kbo ongeldig');

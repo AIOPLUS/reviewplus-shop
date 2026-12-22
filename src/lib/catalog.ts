@@ -7,8 +7,11 @@ export type Sector = CollectionEntry<'sectors'>['data'];
 
 export async function getProducts(): Promise<Product[]> {
   const entries = await getCollection('products');
-  return entries.map((e) => e.data).sort((a, b) => a.volgorde - b.volgorde);
+  return entries.map((e) => (e.data.opAanvraag ? { ...e.data, ...e.data.aanvraag } : e.data)).sort((a, b) => a.volgorde - b.volgorde);
 }
+
+/** Direct te bestellen en te betalen. Alleen deze producten hebben een prijs op de site en staan in /products.json. */
+export const isTeBestellen = (p: Pick<Product, 'opAanvraag' | 'prijs'>): boolean => !p.opAanvraag && p.prijs > 0;
 
 export async function getSectors(): Promise<Sector[]> {
   const entries = await getCollection('sectors');
@@ -27,9 +30,13 @@ export function prijsDelen(p: Pick<Product, 'prijs' | 'extraEenheid' | 'setVan'>
     : { bedrag: formatPrice(p.prijs), per: `per ${p.extraEenheid}` };
 }
 
+export const OP_AANVRAAG = 'Op aanvraag';
+
 /** Labels over voorraad en levering. Maatwerk heeft een eigen leverregel en nooit de vaste levertijd. */
-export const voorraadLabel = (p: Pick<Product, 'levering'>): string => (p.levering ? 'Op maat gedrukt' : 'Op voorraad');
-export const leverLabel = (p: Pick<Product, 'levering'>): string => p.levering ?? `Op voorraad · verzonden binnen ${LEVERTIJD}`;
+export const voorraadLabel = (p: Pick<Product, 'levering' | 'opAanvraag'>): string =>
+  p.opAanvraag ? OP_AANVRAAG : p.levering ? 'Op maat gedrukt' : 'Op voorraad';
+export const leverLabel = (p: Pick<Product, 'levering' | 'opAanvraag'>): string =>
+  p.opAanvraag ? OP_AANVRAAG : (p.levering ?? `Op voorraad · verzonden binnen ${LEVERTIJD}`);
 
 /**
  * Alleen de kaarten en de totem horen bij de oude gratis aanvraag. Make-route 1 en de aanvraagflow lezen `products` uit
@@ -89,7 +96,8 @@ export function bestelPubliek(p: Product) {
 /** Specs zonder TODO-waarden (die tonen we niet op de site). */
 export function visibleSpecs(p: Product): { label: string; value: string }[] {
   const rows = [
-    { label: 'Inhoud', value: p.specs.inhoud ?? '' },
+    // De inhoud hoort bij de prijs ("per sticker", "500 kaartjes per set").
+    { label: 'Inhoud', value: p.opAanvraag ? '' : (p.specs.inhoud ?? '') },
     { label: 'Afmeting', value: p.specs.afmeting },
     { label: 'Materiaal', value: p.specs.materiaal },
     { label: 'NFC-chip', value: p.specs.nfcChip },

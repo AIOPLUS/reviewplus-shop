@@ -21,7 +21,8 @@ export type EventName =
   | 'preorder_betaald'
   | 'actie_klik'
   | 'bestelling_gestart'
-  | 'bestelling_betaald';
+  | 'bestelling_betaald'
+  | 'voorstel_aangevraagd';
 
 type Props = Record<string, string | number | boolean>;
 

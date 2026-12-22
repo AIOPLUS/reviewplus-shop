@@ -37,7 +37,7 @@ export const shopFaq = [
   {
     vraag: 'Kan ik NFC-kaarten, totems, stickers of hangers los kopen?',
     antwoord:
-      'Ja. Een NFC-reviewkaart kost € 9,95, een NFC-totem € 24,95, een NFC-reviewsticker € 7,95 en een NFC-reviewhanger € 12,95, exclusief btw. Je betaalt direct via iDEAL of creditcard, de verzending naar Nederland en België is gratis en we versturen binnen 1 tot 3 werkdagen.',
+      'Ja. Een NFC-reviewkaart kost € 9,95 en een NFC-totem € 24,95, exclusief btw. Je betaalt direct via iDEAL of creditcard, de verzending naar Nederland en België is gratis en we versturen binnen 1 tot 3 werkdagen na je betaling. Stickers, hangers en visitekaartjes zijn op aanvraag: je krijgt eerst een voorstel met de prijs en de levertijd.',
   },
   {
     vraag: 'Wat is de live reviewteller?',

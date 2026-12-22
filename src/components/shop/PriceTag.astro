@@ -1,10 +1,10 @@
 ---
 import { formatPrice } from '@/lib/format';
 import { PRICE_NOTE } from '@/config/site';
-import { prijsDelen, type Product } from '@/lib/catalog';
+import { OP_AANVRAAG, prijsDelen, type Product } from '@/lib/catalog';
 
 interface Props {
-  product: Pick<Product, 'prijs' | 'normalePrijs' | 'gratisVoorwaarde' | 'prijsExtra' | 'extraEenheid' | 'setVan' | 'prijsKlein'>;
+  product: Pick<Product, 'prijs' | 'normalePrijs' | 'gratisVoorwaarde' | 'prijsExtra' | 'extraEenheid' | 'setVan' | 'prijsKlein' | 'opAanvraag'>;
   size?: 'sm' | 'lg';
   showExtra?: boolean;
 }
@@ -13,6 +13,12 @@ const free = p.prijs === 0;
 const { bedrag, per } = prijsDelen(p);
 const label = p.gratisVoorwaarde === 'bij-demo' ? 'nu gratis bij je demo' : 'nu gratis';
 ---
+{p.opAanvraag ? (
+<div class="grid gap-1">
+  <p class={`font-semibold ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{OP_AANVRAAG}</p>
+  <p class="text-sm text-muted">Je krijgt een voorstel met de prijs en de levertijd.</p>
+</div>
+) : (
 <div class="grid gap-1">
   <p class={`flex flex-wrap items-baseline gap-x-2 ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>
     {free ? (
@@ -35,3 +41,4 @@ const label = p.gratisVoorwaarde === 'bij-demo' ? 'nu gratis bij je demo' : 'nu 
     <p class="text-sm text-muted">Extra {p.extraEenheid}: {formatPrice(p.prijsExtra)} per stuk ({PRICE_NOTE})</p>
   )}
 </div>
+)}

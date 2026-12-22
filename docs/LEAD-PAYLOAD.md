@@ -14,6 +14,7 @@ Bron van waarheid in code: `src/lib/client/lead.ts` (`LeadPayload`). Wijzig code
 | `aanvraag` | Klant verstuurt stap 3 | Volledige flow (Turnstile, dubbelcheck, Teamleader, mails, fulfilment, eventueel Mollie) |
 | `extras_betalen` | Klant annuleerde de betaling en klikt "Extra's alsnog afrekenen" | **Alleen** nieuwe Mollie-betaling maken voor de extra's bij dezelfde `lead_ref`. Geen nieuwe deal, geen dubbelcheck. `producten[].gratis` is hier altijd 0. |
 | `nieuwsbrief` | Aanmelding via het footerveld | Contact toevoegen aan nieuwsbrieflijst. Payload is kort, zie onderaan. |
+| `contact` | Klant vraagt een voorstel aan voor een product op aanvraag | Mail naar support en een kopie naar de klant, net als bij het contactformulier van de hoofdsite. Zie "Voorstel aanvragen". |
 
 ## Velden (`aanvraag` / `extras_betalen`)
 
@@ -178,9 +179,9 @@ Vanaf `/live-reviewteller` en `/reviewteller/<platform>` (`src/components/shop/P
 - `product.platform`: Google, Trustpilot, Tripadvisor, Booking.com, Airbnb of Yelp;
 - `product.aantal`: 1–10.
 
-### Losse bestelling NFC-kaarten, totems, stickers, hangers of QR-visitekaartjes (sinds 10-12-2026)
+### Losse bestelling NFC-kaarten of totems (sinds 10-12-2026)
 
-Vanaf de productpagina's `/nfc-kaartenset`, `/nfc-totem`, `/nfc-sticker`, `/nfc-hanger` en `/qr-visitekaartjes` (`src/components/shop/BestelForm.astro`, zie `docs/BESTELLEN.md`). Zelfde `request_type: preorder` en dezelfde velden, met deze verschillen:
+Vanaf de productpagina's `/nfc-kaartenset` en `/nfc-totem` (`src/components/shop/BestelForm.astro`, zie `docs/BESTELLEN.md`). Zelfde `request_type: preorder` en dezelfde velden, met deze verschillen:
 
 ```json
 "lead_ref": "RP-BS-MXHGF26UGVYA",
@@ -189,13 +190,36 @@ Vanaf de productpagina's `/nfc-kaartenset`, `/nfc-totem`, `/nfc-sticker`, `/nfc-
 "akkoord": { "voorwaarden": true, "versie": "2026-12-10", "tijdstip": "…" }
 ```
 
-- `product.slug`: `nfc-kaartenset` (per kaart), `nfc-totem`, `nfc-sticker`, `nfc-hanger` of `qr-visitekaartjes` (per set van 500);
+- `product.slug`: `nfc-kaartenset` (per kaart) of `nfc-totem`;
 - `product.variant`: altijd `stuk`; de prijs staat in `/products.json` onder `offerte_producten`;
 - `product.platform`: `null`;
-- `product.aantal`: 1–50 (kaarten, stickers, hangers), 1–20 (totems) of 1–10 (sets visitekaartjes);
+- `product.aantal`: 1–50 (kaarten) of 1–20 (totems);
 - `product.reviewlink`: link naar de reviewpagina van de klant, of `null`;
 - `akkoord.versie`: versie van `/bestelvoorwaarden` (`src/config/bestellen.ts`);
 - `pagina` zonder query of anker; Make stuurt de klant na Mollie terug naar `<pagina>?status=…#bestellen`.
+
+## Voorstel aanvragen (`request_type: contact`, sinds 22-12-2026)
+
+Vanaf de productpagina's van producten op aanvraag: `/nfc-sticker`, `/nfc-hanger` en `/qr-visitekaartjes` (`src/components/shop/AanvraagForm.astro`, zie `docs/BESTELLEN.md`). Zelfde vorm als het contactformulier van de hoofdsite; Make hoeft er niet voor te wijzigen.
+
+```json
+{
+  "request_type": "contact",
+  "lead_source": "shop-aanvraag",
+  "submitted_at": "2026-12-22T12:01:08.194Z",
+  "pagina": "https://shop.reviewplus.io/nfc-sticker",
+  "contact": { "voornaam": "Test", "achternaam": "Persoon", "email": "test@example.com", "telefoon": "0612345678" },
+  "bedrijf": { "naam": "Test Bistro" },
+  "plan": null,
+  "bericht": "Aanvraag voor een voorstel: NFC-reviewsticker\nAantal: 25\nLink naar reviewpagina: niet ingevuld\n\nOpmerking:\n…",
+  "turnstile_token": "…"
+}
+```
+
+- `bericht` bevat alles wat bij de aanvraag hoort, omdat de mail alleen dat veld toont: het product, het aantal, de link naar de reviewpagina en de opmerking (die laatste alleen als hij is ingevuld);
+- het aantal is vrij in te vullen (vanaf 1); bij QR-visitekaartjes een keuze: 500, 1.000, 2.500 of "anders, zie opmerking";
+- `contact.telefoon` is niet verplicht en leeg (`""`) als het niet is ingevuld;
+- een ingevuld verborgen veld `hp_website` (spam) wordt niet verstuurd.
 
 ## Respons van Make
 
