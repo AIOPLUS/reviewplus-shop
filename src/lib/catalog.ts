@@ -1,4 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { LEVERTIJD } from '@/config/bestellen';
+import { formatPrice } from './format';
 
 export type Product = CollectionEntry<'products'>['data'];
 export type Sector = CollectionEntry<'sectors'>['data'];
@@ -13,14 +15,25 @@ export async function getSectors(): Promise<Sector[]> {
   return entries.map((e) => e.data);
 }
 
-const MEERVOUD: Record<string, string> = { kaart: 'kaarten', totem: 'totems', sticker: 'stickers', hanger: 'hangers', visitekaartje: 'visitekaartjes' };
+const MEERVOUD: Record<string, string> = { kaart: 'kaarten', totem: 'totems', sticker: 'stickers', hanger: 'hangers', 'set van 500': 'sets van 500' };
 
 /** Meervoud van de eenheid van een product: "kaarten", "stickers". */
 export const meervoudVan = (p: Pick<Product, 'extraEenheid'>): string => MEERVOUD[p.extraEenheid] ?? `${p.extraEenheid}s`;
 
+/** Prijs en eenheid apart: "€ 9,95" + "per kaart", of bij een set "€ 50" + "per 500 stuks". */
+export function prijsDelen(p: Pick<Product, 'prijs' | 'extraEenheid' | 'setVan'>): { bedrag: string; per: string } {
+  return p.setVan
+    ? { bedrag: formatPrice(p.prijs).replace(/,00$/, ''), per: `per ${p.setVan} stuks` }
+    : { bedrag: formatPrice(p.prijs), per: `per ${p.extraEenheid}` };
+}
+
+/** Labels over voorraad en levering. Maatwerk heeft een eigen leverregel en nooit de vaste levertijd. */
+export const voorraadLabel = (p: Pick<Product, 'levering'>): string => (p.levering ? 'Op maat gedrukt' : 'Op voorraad');
+export const leverLabel = (p: Pick<Product, 'levering'>): string => p.levering ?? `Op voorraad · levering in ${LEVERTIJD}`;
+
 /**
  * Alleen de kaarten en de totem horen bij de oude gratis aanvraag. Make-route 1 en de aanvraagflow lezen `products` uit
- * /products.json; nieuwe losse producten (sticker, hanger) staan daarom alleen onder `offerte_producten`.
+ * /products.json; nieuwe losse producten (sticker, hanger, visitekaartje) staan daarom alleen onder `offerte_producten`.
  */
 export const isAanvraagProduct = (p: Pick<Product, 'type'>): boolean => p.type === 'kaartenset' || p.type === 'totem';
 
@@ -58,7 +71,7 @@ export function toPublic(p: Product): PublicProduct {
 }
 
 /**
- * Losse verkoop van NFC-kaarten en totems (sinds 10-12-2026), stickers en hangers: ook onder `offerte_producten` in /products.json, met één
+ * Losse verkoop van NFC-kaarten en totems (sinds 10-12-2026), stickers, hangers en visitekaartjes: ook onder `offerte_producten` in /products.json, met één
  * variant `stuk`. De Make-route Pre-order zoekt de prijs op slug en variant (zie docs/BESTELLEN.md).
  */
 export function bestelPubliek(p: Product) {
@@ -80,7 +93,7 @@ export function visibleSpecs(p: Product): { label: string; value: string }[] {
     { label: 'Afmeting', value: p.specs.afmeting },
     { label: 'Materiaal', value: p.specs.materiaal },
     { label: 'NFC-chip', value: p.specs.nfcChip },
-    { label: 'QR-code', value: p.specs.qr ? 'Ja, voor telefoons zonder NFC' : 'Nee' },
+    { label: 'QR-code', value: !p.specs.qr ? 'Nee' : p.specs.nfcChip === 'Geen' ? 'Ja' : 'Ja, voor telefoons zonder NFC' },
     { label: 'Werkt met', value: p.platformen.join(', ') },
   ];
   return rows.filter((r) => r.value && !/^TODO/i.test(r.value));

@@ -1,11 +1,10 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import sharp, { type OverlayOptions } from 'sharp';
 import { join } from 'node:path';
-import { getProducts, getSectors, getTellers, tellerPrijsLabel } from '@/lib/catalog';
+import { getProducts, getSectors, getTellers, prijsDelen, tellerPrijsLabel, voorraadLabel } from '@/lib/catalog';
 import { brandIcon } from '@/lib/icons';
 import { PLATFORMEN, platformStijl, type ReviewPlatform } from '@/lib/reviewplatformen';
 import { scoreTekens } from '@/lib/tellerscore';
-import { formatPrice } from '@/lib/format';
 import { productTekening } from '@/lib/productTekening';
 
 /**
@@ -35,8 +34,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
       params: { slug: p.slug },
       props: {
         title: p.naam,
-        sub: `${formatPrice(p.prijs)} per ${p.extraEenheid} excl. btw\nGratis verzonden in NL & BE`,
-        badge: 'Op voorraad',
+        sub: `${prijsDelen(p).bedrag} ${prijsDelen(p).per} excl. btw\nGratis verzonden in NL & BE`,
+        badge: voorraadLabel(p),
         image: p.afbeeldingen[0] ?? '',
         tekening: p.afbeeldingen.length ? undefined : p.type,
       },

@@ -5,9 +5,8 @@ import PriceTag from '@/components/shop/PriceTag.astro';
 import Faq from '@/components/shop/Faq.astro';
 import CtaBand from '@/components/shop/CtaBand.astro';
 import BestelForm from '@/components/shop/BestelForm.astro';
-import { getProducts, visibleSpecs, type Product } from '@/lib/catalog';
+import { getProducts, leverLabel, visibleSpecs, type Product } from '@/lib/catalog';
 import { brand } from '@/config/brand';
-import { LEVERTIJD } from '@/config/bestellen';
 import { breadcrumbSchema, faqSchema, productSchema } from '@/lib/schema';
 import { absoluteUrl, url } from '@/lib/url';
 import { render, getEntry } from 'astro:content';
@@ -25,6 +24,7 @@ const { product: p } = Astro.props;
 const entry = await getEntry('products', p.slug);
 const { Content } = entry ? await render(entry) : { Content: null };
 const specs = visibleSpecs(p);
+const metNfc = p.specs.nfcChip !== 'Geen';
 const ogImage = `/og/${p.slug}.png`;
 // Sinds 10-12-2026 los te koop (de gratis actie is op 1-12-2026 verlopen).
 const title = `${p.naam} bestellen | Review Plus`;
@@ -72,7 +72,7 @@ const title = `${p.naam} bestellen | Review Plus`;
 
     <div class="grid content-start gap-6">
       <div class="flex flex-wrap gap-2">
-        <p class="chip">Op voorraad · levering in {LEVERTIJD}</p>
+        <p class="chip">{leverLabel(p)}</p>
       </div>
       <h1 class="text-4xl md:text-5xl">{p.naam}</h1>
       <p class="text-lg leading-relaxed text-ink-soft">{p.samenvatting}</p>
@@ -95,9 +95,9 @@ const title = `${p.naam} bestellen | Review Plus`;
     <div>
       <h2 id="zo-werkt-het" class="text-3xl">Zo werkt het</h2>
       <ol class="mt-6 grid gap-4">
-        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">1</span><p class="text-ink-soft"><strong class="text-ink">Je klant tikt</strong> met de telefoon op de {p.extraEenheid}, of scant de QR-code.</p></li>
+        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">1</span><p class="text-ink-soft">{metNfc ? <><strong class="text-ink">Je klant tikt</strong> met de telefoon op de {p.extraEenheid}, of scant de QR-code.</> : <><strong class="text-ink">Je klant scant</strong> de QR-code op het kaartje met de telefoon.</>}</p></li>
         <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">2</span><p class="text-ink-soft"><strong class="text-ink">De reviewpagina opent direct</strong>, zonder app of zoeken.</p></li>
-        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">3</span><p class="text-ink-soft"><strong class="text-ink">De review staat online</strong> en jij ziet in Review Plus hoe vaak er getikt wordt.</p></li>
+        <li class="flex gap-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-600">3</span><p class="text-ink-soft"><strong class="text-ink">De review staat online</strong>{metNfc ? ' en jij ziet in Review Plus hoe vaak er getikt wordt.' : ', op jouw eigen reviewpagina.'}</p></li>
       </ol>
       {Content && <div class="prose-rp mt-6"><Content /></div>}
     </div>

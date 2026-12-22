@@ -178,9 +178,9 @@ Vanaf `/live-reviewteller` en `/reviewteller/<platform>` (`src/components/shop/P
 - `product.platform`: Google, Trustpilot, Tripadvisor, Booking.com, Airbnb of Yelp;
 - `product.aantal`: 1–10.
 
-### Losse bestelling NFC-kaarten, totems, stickers of hangers (sinds 10-12-2026)
+### Losse bestelling NFC-kaarten, totems, stickers, hangers of QR-visitekaartjes (sinds 10-12-2026)
 
-Vanaf de productpagina's `/nfc-kaartenset`, `/nfc-totem`, `/nfc-sticker` en `/nfc-hanger` (`src/components/shop/BestelForm.astro`, zie `docs/BESTELLEN.md`). Zelfde `request_type: preorder` en dezelfde velden, met deze verschillen:
+Vanaf de productpagina's `/nfc-kaartenset`, `/nfc-totem`, `/nfc-sticker`, `/nfc-hanger` en `/qr-visitekaartjes` (`src/components/shop/BestelForm.astro`, zie `docs/BESTELLEN.md`). Zelfde `request_type: preorder` en dezelfde velden, met deze verschillen:
 
 ```json
 "lead_ref": "RP-BS-MXHGF26UGVYA",
@@ -189,10 +189,10 @@ Vanaf de productpagina's `/nfc-kaartenset`, `/nfc-totem`, `/nfc-sticker` en `/nf
 "akkoord": { "voorwaarden": true, "versie": "2026-12-10", "tijdstip": "…" }
 ```
 
-- `product.slug`: `nfc-kaartenset` (per kaart), `nfc-totem`, `nfc-sticker` of `nfc-hanger`;
+- `product.slug`: `nfc-kaartenset` (per kaart), `nfc-totem`, `nfc-sticker`, `nfc-hanger` of `qr-visitekaartjes` (per set van 500);
 - `product.variant`: altijd `stuk`; de prijs staat in `/products.json` onder `offerte_producten`;
 - `product.platform`: `null`;
-- `product.aantal`: 1–50 (kaarten, stickers, hangers) of 1–20 (totems);
+- `product.aantal`: 1–50 (kaarten, stickers, hangers), 1–20 (totems) of 1–10 (sets visitekaartjes);
 - `product.reviewlink`: link naar de reviewpagina van de klant, of `null`;
 - `akkoord.versie`: versie van `/bestelvoorwaarden` (`src/config/bestellen.ts`);
 - `pagina` zonder query of anker; Make stuurt de klant na Mollie terug naar `<pagina>?status=…#bestellen`.

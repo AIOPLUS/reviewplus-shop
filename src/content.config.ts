@@ -27,6 +27,12 @@ const products = defineCollection({
     /** Eenheid van een extra (bv. "kaart" bij de kaartenset). */
     extraEenheid: z.string(),
     maxExtra: z.number().int().min(0).default(50),
+    /** Verkoop per set: aantal stuks in een set. De prijs staat dan overal als "€ 50 per 500 stuks". */
+    setVan: z.number().int().positive().optional(),
+    /** Kleine regel onder de prijs, bijvoorbeeld de prijs per stuk. */
+    prijsKlein: z.string().optional(),
+    /** Eigen leverregel voor maatwerk. Zonder deze regel geldt de vaste levertijd (LEVERTIJD in config/bestellen.ts). */
+    levering: z.string().optional(),
     platformen: z.array(z.string()),
     specs: z.object({
       afmeting: z.string(),
