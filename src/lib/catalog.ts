@@ -29,7 +29,7 @@ export function prijsDelen(p: Pick<Product, 'prijs' | 'extraEenheid' | 'setVan'>
 
 /** Labels over voorraad en levering. Maatwerk heeft een eigen leverregel en nooit de vaste levertijd. */
 export const voorraadLabel = (p: Pick<Product, 'levering'>): string => (p.levering ? 'Op maat gedrukt' : 'Op voorraad');
-export const leverLabel = (p: Pick<Product, 'levering'>): string => p.levering ?? `Op voorraad · levering in ${LEVERTIJD}`;
+export const leverLabel = (p: Pick<Product, 'levering'>): string => p.levering ?? `Op voorraad · verzonden binnen ${LEVERTIJD}`;
 
 /**
  * Alleen de kaarten en de totem horen bij de oude gratis aanvraag. Make-route 1 en de aanvraagflow lezen `products` uit

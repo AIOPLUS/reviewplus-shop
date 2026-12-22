@@ -27,7 +27,6 @@ voordelen:
   - Jouw naam, gegevens en logo op het kaartje
   - Eigen QR-code naar jouw reviewpagina
   - Je keurt het ontwerp eerst goed
-  - € 0,10 per kaartje
 # Nog geen productfoto: de site toont een tekening met het bijschrift "Voorbeeld" (src/lib/productTekening.ts).
 afbeeldingen: []
 afbeeldingAlts:

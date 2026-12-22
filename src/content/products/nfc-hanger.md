@@ -21,7 +21,7 @@ specs:
   qr: true
   inhoud: per hanger
 voordelen:
-  - Hangt op ooghoogte, zonder lijm of schroeven
+  - Hangt zonder lijm of schroeven
   - NFC én QR-code, dus voor elke moderne telefoon
   - Gekoppeld aan jouw eigen reviewpagina
   - Werkt zonder app

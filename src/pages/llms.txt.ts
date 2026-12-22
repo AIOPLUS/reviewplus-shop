@@ -35,7 +35,7 @@ Plannen: ${brand.mainSiteUrl}/plans
 
 ## NFC-kaarten, totems, stickers en hangers (direct betalen via Mollie)
 ${productLines.join('\n')}
-- Verzending naar Nederland en België gratis, levering in ${LEVERTIJD}. Voorwaarden: ${absoluteUrl('/bestelvoorwaarden')}
+- Verzending naar Nederland en België gratis, verzonden binnen ${LEVERTIJD}. Voorwaarden: ${absoluteUrl('/bestelvoorwaarden')}
 - NFC-kaarten, totems, stickers en hangers zijn alleen verkrijgbaar in het standaard Review Plus-ontwerp.
 
 ## Gedrukt op maat (direct betalen via Mollie)
