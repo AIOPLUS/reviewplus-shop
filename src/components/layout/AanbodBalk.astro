@@ -3,10 +3,10 @@
 import { vanafPerMaand } from '@/config/aanbod';
 import { brand } from '@/config/brand';
 ---
-<div class="bg-logo text-white">
+<aside class="bg-logo text-white" aria-label="Aanbod van Review Plus Online">
   <p class="container-rp flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-center text-sm">
     <span class="font-medium">Review Plus Online:</span>
     <span>één pakket vanaf € {vanafPerMaand} per maand excl. btw, je zit nooit langer vast dan je vooruitbetaalt.</span>
     <a href={`${brand.mainSiteUrl}/plans`} class="underline underline-offset-2 hover:no-underline" data-track="aanbod_klik" data-track-plek="balk">Bekijk de prijzen</a>
   </p>
-</div>
+</aside>
