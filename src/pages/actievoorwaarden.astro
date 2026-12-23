@@ -8,18 +8,24 @@ const eind = new Date(ACTIE.eindDatum + 'T12:00:00').toLocaleDateString('nl-NL',
 // TODO: laat actievoorwaarden en privacytekst controleren door een jurist.
 ---
 <BaseLayout
-  title="Actievoorwaarden gratis NFC-kaarten en totem | Review Plus"
-  description="De voorwaarden van de gratis Review Plus NFC-kaartenset en de gratis NFC-totem bij een demo, voor bedrijven in Nederland en België."
+  title="Actievoorwaarden gratis NFC-kaarten (afgelopen) | Review Plus"
+  description="De actie met gratis NFC-kaarten is afgelopen. Deze voorwaarden gelden nog voor aanvragen van vóór 1 december 2026."
   path="/actievoorwaarden"
   page="actievoorwaarden"
+  noindex
   schemas={[breadcrumbSchema([{ name: 'Shop', path: '/' }, { name: 'Actievoorwaarden', path: '/actievoorwaarden' }])]}
 >
   <article class="container-rp max-w-3xl py-12 md:py-16">
     <h1 class="text-4xl">Actievoorwaarden</h1>
+    <p class="card mt-6 p-5">
+      <strong class="font-semibold">Deze actie is afgelopen op {eind}.</strong> De voorwaarden hieronder gelden nog voor
+      aanvragen van vóór die datum. Losse kaarten en totems bestel je nu in <a class="text-brand-600 underline" href={url('/')}>de shop</a>;
+      daarvoor gelden de <a class="text-brand-600 underline" href={url('/bestelvoorwaarden')}>bestelvoorwaarden</a>.
+    </p>
     <p class="mt-4 text-lg text-ink-soft">
-      Review Plus geeft bedrijven in Nederland en België gratis een NFC 3-kaartenset, en een gratis NFC-totem als ze een demo
-      inplannen. Hieronder lees je wie mee kan doen, wat je ontvangt en wat we met je gegevens doen. Deelname kost niets
-      en je zit nergens aan vast.
+      Review Plus gaf bedrijven in Nederland en België tot en met {eind} gratis een NFC 3-kaartenset, en een gratis NFC-totem
+      als ze een demo inplanden. Hieronder lees je wie mee kon doen, wat je ontvangt en wat we met je gegevens doen. Deelname
+      kostte niets en je zit nergens aan vast.
     </p>
     <p class="mt-4 text-sm text-muted">Laatst bijgewerkt: 24 september 2026.</p>
     <!-- TODO: actievoorwaarden en privacytekst laten controleren door een jurist. -->
@@ -87,7 +93,5 @@ const eind = new Date(ACTIE.eindDatum + 'T12:00:00').toLocaleDateString('nl-NL',
       <h2>8. Contact</h2>
       <p>Vragen over de actie? Mail naar <a href={`mailto:${brand.email}`}>{brand.email}</a>.</p>
     </div>
-
-    <p class="mt-10"><a href={url('/aanvragen')} class="btn btn-primary">Vraag gratis aan</a></p>
   </article>
 </BaseLayout>

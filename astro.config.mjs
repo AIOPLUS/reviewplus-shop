@@ -17,7 +17,8 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !/\/(bedankt|404)(\.html)?$/.test(page),
+      // Pagina's met noindex horen niet in de sitemap.
+      filter: (page) => !/\/(bedankt|404|aanvragen|actievoorwaarden)(\.html)?$/.test(page),
     }),
   ],
   image: { responsiveStyles: true },

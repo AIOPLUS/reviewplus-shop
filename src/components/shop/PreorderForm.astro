@@ -175,8 +175,8 @@ const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDi
       <label class="check !font-normal">
         <input type="checkbox" id="po-akkoord" name="akkoord" required aria-describedby="po-akkoord-msg" />
         <span>
-          Ik bestel namens een bedrijf en ga akkoord met de
-          <a class="text-brand-600 underline" href={url('/pre-ordervoorwaarden')} target="_blank">pre-ordervoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
+          Ik bestel namens een bedrijf en ga akkoord met de{' '}
+          <a class="text-brand-600 underline" href={url('/pre-ordervoorwaarden')} target="_blank">pre-ordervoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>{' '}
           en de <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
           <span class="req" aria-hidden="true">*</span>
         </span>
