@@ -2,10 +2,10 @@
 
 /**
  * Social proof. Alleen echte, geverifieerde gegevens.
- * De "900+ bedrijven" komt van www.reviewplus.io. TODO: Jordan bevestigt dat dit actueel is.
+ * 500+: telling Jordan 16-12-2026 (klanten die Jordan zelf sloot; extra locaties tellen niet mee). Gelijk houden met www.reviewplus.io.
  */
 export const socialProof = {
-  customerCount: 'Meer dan 900 bedrijven',
+  customerCount: 'Meer dan 500 ondernemers',
   platforms: ['Google', 'Trustpilot', 'Tripadvisor', 'Facebook'],
   /**
    * TODO: Jordan levert echte reviews/klantlogo's aan (met toestemming).
