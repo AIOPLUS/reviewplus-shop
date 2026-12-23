@@ -99,8 +99,8 @@ const oplages = p.type === 'visitekaartje' ? ['500', '1.000', '2.500'] : null;
       <label class="check !font-normal">
         <input type="checkbox" id="va-akkoord" name="akkoord" required aria-describedby="va-akkoord-msg" />
         <span>
-          Ik ga akkoord met de{' '}
-          <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+          Ik heb de{' '}
+          <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a> gelezen.
           <span class="req" aria-hidden="true">*</span>
         </span>
       </label>
@@ -183,7 +183,7 @@ const oplages = p.type === 'visitekaartje' ? ['500', '1.000', '2.500'] : null;
       controleer('aantal', vast || /^[1-9]\d{0,5}$/.test(aantal), 'Vul een aantal in vanaf 1.');
       controleer('reviewlink', link.ok, link.error ?? 'Dit lijkt geen geldige link.');
       controleer('opmerking', aantal !== 'anders' || !!waarde('opmerking'), 'Vul hier in hoeveel je er wilt.');
-      controleer('akkoord', veld('akkoord').checked, 'Ga akkoord met de privacyverklaring.');
+      controleer('akkoord', veld('akkoord').checked, 'Vink aan dat je de privacyverklaring hebt gelezen.');
       if (eerste) return eerste.focus();
 
       const knop = form.querySelector<HTMLButtonElement>('button[type=submit]')!;

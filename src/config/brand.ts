@@ -27,6 +27,7 @@ export const brand = {
 export const mainNav = [
   { label: 'Home', href: `${brand.mainSiteUrl}/` },
   { label: 'Het product', href: `${brand.mainSiteUrl}/features` },
+  { label: 'Prijzen', href: `${brand.mainSiteUrl}/plans` },
   { label: 'Over ons', href: `${brand.mainSiteUrl}/about` },
   { label: 'Kennisbank', href: `${brand.mainSiteUrl}/articles` },
 ] as const;
@@ -54,7 +55,7 @@ export const footerNav = [
     links: [
       { label: 'Algemene voorwaarden', href: `${brand.mainSiteUrl}/term-and-conditions` },
       { label: 'Privacyverklaring', href: `${brand.mainSiteUrl}/privacy-policy` },
-      { label: 'Actievoorwaarden', href: '/actievoorwaarden', internal: true },
+      { label: 'Bestelvoorwaarden', href: '/bestelvoorwaarden', internal: true },
     ],
   },
 ] as const;

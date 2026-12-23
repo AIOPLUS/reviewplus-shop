@@ -1,0 +1,33 @@
+---
+/**
+ * Gratis welkomstpakket (NFC-kaarten en totems) bij een abonnement op Review Plus Online. Vervangt sinds 23-12-2026 de
+ * verlopen actie "gratis totem bij je demo". Bewust zonder aantallen: die staan op /plans.
+ */
+import ProductVisual from './ProductVisual.astro';
+import { brand } from '@/config/brand';
+import type { Product } from '@/lib/catalog';
+
+interface Props {
+  totem: Product;
+}
+const { totem } = Astro.props;
+---
+<section class="container-rp py-8" aria-labelledby="pakket-promo">
+  <div class="relative grid items-center gap-8 overflow-hidden rounded-[var(--radius-panel)] bg-gradient-to-br from-brand-500 to-brand-600 p-8 text-white shadow-[var(--shadow-glow)] md:grid-cols-[1.3fr_1fr] md:p-12">
+    <div class="grid gap-4">
+      <p class="chip w-fit !bg-white/15 !text-white">Bij elk abonnement</p>
+      <h2 id="pakket-promo" class="text-3xl !text-white md:text-4xl">Kaarten en totems gratis bij Review Plus Online</h2>
+      <p class="text-white/85">
+        Met Review Plus Online verzamel je automatisch reviews, reageer je met hulp van AI en zie je alles in één dashboard.
+        Bij elk abonnement krijg je een gratis welkomstpakket met NFC-kaarten en totems.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <a href={brand.demoBookingUrl} class="btn btn-lg bg-white !text-brand-600 hover:bg-brand-100" data-track="demo_klik" data-track-plek="pakket">Plan een demo</a>
+        <a href={`${brand.mainSiteUrl}/plans`} class="btn btn-lg border-white/40 !text-white hover:bg-white/10">Bekijk de prijzen</a>
+      </div>
+    </div>
+    <div class="mx-auto aspect-[4/5] w-full max-w-[320px]">
+      <ProductVisual product={totem} alt={totem.afbeeldingAlts[0]} stage={false} padding="sm" sizes="320px" />
+    </div>
+  </div>
+</section>

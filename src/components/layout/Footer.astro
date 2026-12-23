@@ -55,8 +55,11 @@ const year = new Date().getFullYear();
   </div>
   <div class="border-t border-brand-200">
     <div class="container-rp flex flex-wrap items-center justify-between gap-3 py-5 text-sm text-muted">
-      <p>© {year} Reviewplus.io. Alle rechten voorbehouden.</p>
-      <a href={brand.demoBookingUrl} target="_blank" rel="noopener" data-track="demo_klik" data-track-plek="footer" class="font-medium text-brand-600 hover:underline">Boek een demo</a>
+      <div class="grid gap-1">
+        <p>© {year} {brand.name}. Alle rechten voorbehouden.</p>
+        <p>{brand.name} is een handelsnaam van <span class="whitespace-nowrap">{brand.legalName}</span> · KvK {brand.kvk} · <a href={`mailto:${brand.email}`} class="hover:text-brand-600">{brand.email}</a></p>
+      </div>
+      <a href={brand.demoBookingUrl} target="_blank" rel="noopener" data-track="demo_klik" data-track-plek="footer" class="font-medium text-brand-600 hover:underline">Plan een demo</a>
     </div>
   </div>
 </footer>

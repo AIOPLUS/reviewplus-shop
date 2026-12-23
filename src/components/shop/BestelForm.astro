@@ -169,9 +169,9 @@ const regelNaam = p.setVan ? `${p.setVan} ${p.naam}` : p.naam;
       <label class="check !font-normal">
         <input type="checkbox" id="bs-akkoord" name="akkoord" required aria-describedby="bs-akkoord-msg" />
         <span>
-          Ik bestel namens een bedrijf en ga akkoord met de{' '}
+          Ik bestel namens een bedrijf, ga akkoord met de{' '}
           <a class="text-brand-600 underline" href={url('/bestelvoorwaarden')} target="_blank">bestelvoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>{' '}
-          en de <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+          en heb de <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a> gelezen.
           <span class="req" aria-hidden="true">*</span>
         </span>
       </label>
@@ -284,7 +284,7 @@ const regelNaam = p.setVan ? `${p.setVan} ${p.naam}` : p.naam;
       controleer('email', email.test(waarde('email')), 'Vul een geldig e-mailadres in, bijvoorbeeld naam@bedrijf.nl.');
       controleer('telefoon', waarde('telefoon').replace(/\D/g, '').length >= 9, 'Vul een telefoonnummer in waarop we je kunnen bereiken.');
       controleer('factuur_email', !waarde('factuur_email') || email.test(waarde('factuur_email')), 'Vul een geldig e-mailadres in, of laat dit veld leeg.');
-      controleer('akkoord', veld('akkoord').checked, 'Ga akkoord met de bestelvoorwaarden en de privacyverklaring.');
+      controleer('akkoord', veld('akkoord').checked, 'Ga akkoord met de bestelvoorwaarden en bevestig dat je de privacyverklaring hebt gelezen.');
       if (eerste) return eerste.focus();
 
       const knop = form.querySelector<HTMLButtonElement>('[data-bs-knop]')!;

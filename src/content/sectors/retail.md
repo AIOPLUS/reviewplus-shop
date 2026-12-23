@@ -1,11 +1,11 @@
 ---
 slug: retail
 naam: Retail
-metaTitle: Gratis NFC-reviewkaarten voor winkels | Review Plus
-metaDescription: Meer Google-reviews voor je winkel. Vraag gratis drie NFC-reviewkaarten aan en ontvang een NFC-totem voor bij de kassa als je een demo inplant. Gratis verzonden in NL en BE.
+metaTitle: NFC-reviewkaarten voor winkels | Review Plus
+metaDescription: Meer Google-reviews voor je winkel met een NFC-kaart of een totem bij de kassa. Al vanaf één stuk te bestellen, gratis verzonden in Nederland en België.
 heroTitel: Meer reviews voor je winkel
 heroTekst: Een totem bij de kassa en klanten laten met één tik een review achter. Zo zien nieuwe klanten meteen waarom ze bij jou moeten zijn.
-samenvatting: Review Plus geeft winkels in Nederland en België gratis drie NFC-reviewkaarten. Klanten tikken met hun telefoon op de kaart en komen direct op je Google-reviewpagina. Plan je een korte demo in, dan ontvang je er een NFC-totem voor bij de kassa gratis bij.
+samenvatting: Met de NFC-reviewkaarten en totems van Review Plus vraag je elke klant van je winkel om een review. Klanten tikken met hun telefoon op de kaart en komen direct op je Google-reviewpagina. De totem zet je bij de kassa.
 voorbeelden:
   - titel: Bij de kassa
     tekst: Zet de totem naast de pinautomaat. Terwijl de betaling verwerkt wordt, is een tik zo gedaan.
@@ -14,7 +14,7 @@ voorbeelden:
     tekst: Geef een kaart mee bij een grotere aankoop of een cadeau.
     product: kaartenset
   - titel: Bij de servicebalie
-    tekst: Een kaart bij de servicebalie vangt klanten die net goed geholpen zijn.
+    tekst: Een kaart bij de servicebalie herinnert klanten eraan nadat ze zijn geholpen.
     product: kaartenset
 reviewteller:
   - platform: Google
@@ -22,6 +22,4 @@ reviewteller:
 faq:
   - vraag: Helpen reviews mijn winkel in Google Maps?
     antwoord: Reviews zijn een van de signalen die Google gebruikt voor lokale zoekresultaten. Meer recente, echte reviews helpen je zichtbaarheid.
-  - vraag: Wat kost de kaartenset voor mijn winkel?
-    antwoord: Niets. De set van drie kaarten is gratis voor bedrijven met een KvK- of KBO-nummer, inclusief verzending.
 ---

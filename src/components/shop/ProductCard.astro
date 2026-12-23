@@ -7,8 +7,6 @@ import { voorraadLabel, type Product } from '@/lib/catalog';
 
 interface Props {
   product: Product;
-  /** Niet meer gebruikt (was voor de gratis aanvraag per branche); blijft voor de branchepagina's. */
-  sector?: string;
 }
 const { product: p } = Astro.props;
 const statusLabel = { beschikbaar: '', binnenkort: 'Binnenkort', uitverkocht: 'Tijdelijk uitverkocht' }[p.status];
