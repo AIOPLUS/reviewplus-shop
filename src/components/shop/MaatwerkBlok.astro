@@ -1,17 +1,11 @@
 ---
 /**
- * Upsell: QR-reviewkaarten in de eigen huisstijl van de klant. Betaald en geen onderdeel van de gratis actie.
+ * Upsell: QR-reviewkaarten in de eigen huisstijl van de klant, op aanvraag via het contactformulier van de hoofdsite.
  * Alleen QR-kaarten: NFC-kaarten en totems zijn (voorlopig) alleen in het standaard Review Plus-ontwerp verkrijgbaar.
  * TODO: Jordan vult prijzen/pakketten in zodra die vastliggen (nu: voorstel op aanvraag).
  */
 import ProductVisual from './ProductVisual.astro';
-import { url } from '@/lib/url';
-
-interface Props {
-  sector?: string;
-}
-const { sector } = Astro.props;
-const q = new URLSearchParams({ maatwerk: '1', ...(sector ? { sector } : {}) }).toString();
+import { brand } from '@/config/brand';
 ---
 <section class="container-rp py-12" aria-labelledby="maatwerk-title">
   <div class="card grid items-center overflow-hidden p-0 md:grid-cols-[1fr_1.1fr]">
@@ -25,7 +19,7 @@ const q = new URLSearchParams({ maatwerk: '1', ...(sector ? { sector } : {}) }).
       />
     </div>
     <div class="grid gap-4 p-6 md:p-10">
-      <p class="eyebrow">Upgrade · betaald maatwerk</p>
+      <p class="eyebrow">Maatwerk op aanvraag</p>
       <h2 id="maatwerk-title" class="text-3xl">QR-reviewkaarten in je eigen huisstijl</h2>
       <p class="text-ink-soft">
         Wil je nog meer reviews? QR-kaarten in de look van je eigen zaak vallen meer op en passen naadloos bij je tafel,
@@ -37,10 +31,10 @@ const q = new URLSearchParams({ maatwerk: '1', ...(sector ? { sector } : {}) }).
         <li class="flex gap-3"><span class="text-brand-600" aria-hidden="true">✓</span> Voor Google, Tripadvisor en andere reviewplatformen</li>
       </ul>
       <p class="rounded-2xl bg-brand-50 p-3 text-sm text-ink-soft">
-        Maatwerk is betaald en geen onderdeel van de gratis actie. Het gaat om QR-kaarten: de NFC-kaarten en de totem zijn
-        alleen verkrijgbaar in het standaard Review Plus-ontwerp. Geef bij je aanvraag aan dat je interesse hebt, dan sturen we je een voorstel.
+        Het gaat om QR-kaarten: de NFC-kaarten en de totem zijn alleen verkrijgbaar in het standaard Review Plus-ontwerp.
+        Je krijgt eerst een voorstel met de prijs en de levertijd.
       </p>
-      <div><a href={url(`/aanvragen?${q}`)} class="btn btn-primary">Vraag gratis aan + voorstel QR-kaarten</a></div>
+      <div><a href={`${brand.mainSiteUrl}/contact`} class="btn btn-primary">Vraag een voorstel aan</a></div>
     </div>
   </div>
 </section>

@@ -175,9 +175,9 @@ const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDi
       <label class="check !font-normal">
         <input type="checkbox" id="po-akkoord" name="akkoord" required aria-describedby="po-akkoord-msg" />
         <span>
-          Ik bestel namens een bedrijf en ga akkoord met de
-          <a class="text-brand-600 underline" href={url('/pre-ordervoorwaarden')} target="_blank">pre-ordervoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
-          en de <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a>.
+          Ik bestel namens een bedrijf, ga akkoord met de{' '}
+          <a class="text-brand-600 underline" href={url('/pre-ordervoorwaarden')} target="_blank">pre-ordervoorwaarden<span class="sr-only"> (opent in een nieuw tabblad)</span></a>{' '}
+          en heb de <a class="text-brand-600 underline" href={`${brand.mainSiteUrl}/privacy-policy`} target="_blank" rel="noopener">privacyverklaring<span class="sr-only"> (opent in een nieuw tabblad)</span></a> gelezen.
           <span class="req" aria-hidden="true">*</span>
         </span>
       </label>
@@ -302,7 +302,7 @@ const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDi
       controleer('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(waarde('email')), 'Vul een geldig e-mailadres in, bijvoorbeeld naam@bedrijf.nl.');
       controleer('telefoon', waarde('telefoon').replace(/\D/g, '').length >= 9, 'Vul een telefoonnummer in waarop we je kunnen bereiken.');
       controleer('factuur_email', !waarde('factuur_email') || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(waarde('factuur_email')), 'Vul een geldig e-mailadres in, of laat dit veld leeg.');
-      controleer('akkoord', veld('akkoord').checked, 'Ga akkoord met de pre-ordervoorwaarden en de privacyverklaring.');
+      controleer('akkoord', veld('akkoord').checked, 'Ga akkoord met de pre-ordervoorwaarden en bevestig dat je de privacyverklaring hebt gelezen.');
       if (eerste) return eerste.focus();
 
       const knop = form.querySelector<HTMLButtonElement>('[data-po-knop]')!;

@@ -41,7 +41,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     });
   }
   for (const s of sectors) {
-    paths.push({ params: { slug: `voor-${s.slug}` }, props: { title: s.heroTitel, sub: 'Gratis NFC-reviewkaarten · NL & BE', badge: s.naam, image: setImage } });
+    paths.push({ params: { slug: `voor-${s.slug}` }, props: { title: s.heroTitel, sub: 'NFC-reviewkaarten en totems · NL & BE', badge: s.naam, image: setImage } });
   }
   for (const t of tellers) {
     const sub = `${tellerPrijsLabel(t)} · 5 of 7 cijfers · NL & BE`;

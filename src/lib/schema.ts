@@ -11,6 +11,8 @@ export function organizationSchema(): Json {
     '@type': 'Organization',
     '@id': `${brand.mainSiteUrl}/#organization`,
     name: brand.name,
+    legalName: brand.legalName,
+    identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: brand.kvk },
     url: brand.mainSiteUrl,
     logo: absoluteUrl(brand.logo),
     email: brand.email,

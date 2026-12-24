@@ -30,6 +30,7 @@ const products = (await getProducts()).filter(isTeBestellen);
         <a href={`${brand.mainSiteUrl}/plans`} class="btn btn-secondary btn-lg">Bekijk de plannen</a>
       </div>
     </div>
+    <h2 class="-mb-2 text-2xl md:text-3xl">Los te bestellen</h2>
     <div class="grid gap-6 md:grid-cols-2">
       {products.map((p) => <ProductCard product={p} />)}
     </div>
