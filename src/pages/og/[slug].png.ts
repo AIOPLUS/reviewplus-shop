@@ -26,7 +26,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const set = products.find((p) => p.type === 'kaartenset');
   const setImage = set?.afbeeldingen[0] ?? '';
   const paths: { params: { slug: string }; props: Og }[] = [
-    { params: { slug: 'shop' }, props: { title: '50% korting op Review Plus Online', sub: 'NFC-reviewkaarten, totems\nen de live reviewteller · NL & BE', badge: 'Review Plus Shop', image: setImage } },
+    { params: { slug: 'shop' }, props: { title: 'Review Plus Online vanaf € 30 per maand excl. btw', sub: 'NFC-reviewkaarten, totems\nen de live reviewteller · NL & BE', badge: 'Review Plus Shop', image: setImage } },
   ];
   for (const p of products) {
     paths.push({
@@ -131,7 +131,7 @@ const PHOTO = { x: 700, y: 60, w: 440, h: 510, r: 32 };
 
 export const GET: APIRoute = async ({ props }) => {
   const { title, sub, badge, image, teller, voorbeeld } = props as Og;
-  const lines = wrap(title, 17);
+  const lines = wrap(title, 18);
   const titleY = 285;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>

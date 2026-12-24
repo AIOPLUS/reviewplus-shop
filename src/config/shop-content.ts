@@ -15,19 +15,19 @@ export const socialProof = {
 };
 
 /**
- * FAQ van de voorpagina (sinds 10-12-2026: de decemberactie op Review Plus Online, daarna "Starterskorting").
- * De gratis NFC-actie is op 1-12-2026 verlopen. Prijzen gelijk houden met src/config/actie.ts.
+ * FAQ van de voorpagina (vanaf 1-1-2027: Pakket A, één pakket Review Plus Online).
+ * De gratis NFC-actie is op 1-12-2026 verlopen. Prijzen gelijk houden met src/config/aanbod.ts.
  */
 export const shopFaq = [
   {
-    vraag: 'Hoeveel korting krijg ik?',
+    vraag: 'Wat kost Review Plus Online?',
     antwoord:
-      'Betaal je Review Plus Online per jaar, dan krijg je 50% korting: € 39,95 per maand bij 1 jaar, € 34,95 bij 2 jaar en € 29,95 bij 3 jaar. Betaal je per kwartaal, dan is het € 79,95, € 69,95 of € 59,95 per maand. Alle prijzen zijn exclusief btw.',
+      'Er is één pakket. Je kiest alleen hoe lang je vooruitbetaalt: per kwartaal € 60 per maand (3 maanden vast), per halfjaar € 45 per maand (6 maanden vast) of per jaar € 30 per maand (12 maanden vast). Je zit nooit langer vast dan je vooruitbetaalt. Alle prijzen zijn exclusief btw.',
   },
   {
     vraag: 'Wat krijg ik met Review Plus Online?',
     antwoord:
-      'Je verzamelt automatisch reviews, reageert op reviews met hulp van AI en ziet alle reviewplatformen in één dashboard. Bij elk abonnement krijg je gratis NFC-reviewkaarten en NFC-totems: 5 kaarten en 3 totems bij 1 jaar, 10 kaarten en 5 totems bij 2 jaar, 15 kaarten en 7 totems bij 3 jaar.',
+      'Je verzamelt automatisch reviews, reageert op reviews met hulp van AI en ziet alle reviewplatformen in één dashboard. Bij elk abonnement krijg je een gratis welkomstpakket met 5 NFC-reviewkaarten en 3 NFC-totems.',
   },
   {
     vraag: 'Hoe begin ik?',

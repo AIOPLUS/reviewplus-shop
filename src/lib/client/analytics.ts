@@ -20,6 +20,7 @@ export type EventName =
   | 'preorder_gestart'
   | 'preorder_betaald'
   | 'actie_klik'
+  | 'aanbod_klik'
   | 'bestelling_gestart'
   | 'bestelling_betaald'
   | 'voorstel_aangevraagd';

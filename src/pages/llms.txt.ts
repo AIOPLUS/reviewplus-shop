@@ -6,9 +6,9 @@ import { brand } from '@/config/brand';
 import { formatPrice } from '@/lib/format';
 import { PRICE_NOTE } from '@/config/site';
 import { LEVERTIJD } from '@/config/bestellen';
-import { actie, actiePlannen } from '@/config/actie';
+import { aanbod, aanbodPerioden } from '@/config/aanbod';
 
-/** Sinds 10-12-2026: actie op Review Plus Online, losse verkoop van NFC-kaarten en totems; de gratis NFC-actie is op 1-12-2026 verlopen. */
+/** Vanaf 1-1-2027: aanbod Review Plus Online (Pakket A), losse verkoop van NFC-kaarten en totems; de gratis NFC-actie is op 1-12-2026 verlopen. */
 export const GET: APIRoute = async () => {
   const [alles, tellers] = await Promise.all([getProducts(), getTellers()]);
   const teBestellen = alles.filter(isTeBestellen);
@@ -25,13 +25,13 @@ export const GET: APIRoute = async () => {
   );
   const productLines = products
     .map((p) => `- [${p.naam}](${absoluteUrl(`/${p.slug}`)}): ${formatPrice(p.prijs)} per ${p.extraEenheid} (${PRICE_NOTE}), max. ${p.maxExtra} per bestelling.`);
-  const planLines = actiePlannen.map((p) => `- ${p.looptijd}: € ${p.jaar} per maand bij jaarlijks betalen (normaal € ${p.kwartaal} per maand, per kwartaal betaald), excl. btw. Gratis: ${p.pakket}.`);
+  const planLines = aanbodPerioden.map((p) => `- ${p.label}: € ${p.perMaand} per maand (€ ${p.perMaand * p.maanden} per ${p.eenheid} vooraf), ${p.vast}, excl. btw.`);
   const body = `# ${brand.name} Shop
 
 > ${brand.name} is reputatiemanagement-software uit Nederland. In deze shop bestellen bedrijven in Nederland en België NFC-reviewkaarten en NFC-totems waarmee klanten met één tik een review achterlaten, en de live reviewteller (pre-order). NFC-stickers, NFC-hangers en visitekaartjes met QR-code zijn op aanvraag.
 
-## ${actie.naamDecember} (t/m 31 december 2026, daarna "${actie.naamDaarna}")
-${actie.korting} korting op Review Plus Online bij jaarlijks betalen:
+## ${aanbod.naam}
+Eén pakket; je kiest hoe lang je vooruitbetaalt en zit nooit langer vast dan die periode. Daarna verlengt het met dezelfde periode, opzeggen tot 30 dagen voor het einde. Gratis welkomstpakket: ${aanbod.welkomstpakket}.
 ${planLines.join('\n')}
 Plannen: ${brand.mainSiteUrl}/plans
 

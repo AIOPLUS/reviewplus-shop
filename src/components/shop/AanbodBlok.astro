@@ -1,0 +1,49 @@
+---
+/**
+ * Opening van de voorpagina: het aanbod van Review Plus Online (Pakket A, vanaf 1-1-2027).
+ * Rustig en zakelijk: geen kortingslabels; de klant ziet drie echte prijzen en kiest op /plans.
+ */
+import { aanbod, aanbodPerioden, vanafPerMaand } from '@/config/aanbod';
+import { brand } from '@/config/brand';
+---
+<section class="grid-bg relative overflow-hidden" aria-labelledby="aanbod-titel">
+  <div class="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand-200/50 blur-[120px]" aria-hidden="true"></div>
+
+  <div class="container-rp relative grid gap-12 py-16 md:py-24">
+    <div class="grid justify-items-center gap-6 text-center">
+      <p class="inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-sm font-medium tracking-wide text-brand-600">
+        <span class="size-2 rounded-full bg-logo shadow-[0_0_12px_#1818ff]" aria-hidden="true"></span>
+        {aanbod.naam}
+      </p>
+
+      <h1 id="aanbod-titel" class="max-w-3xl text-4xl font-semibold leading-[1.1] text-ink md:text-6xl">
+        Eén pakket, vanaf <span class="text-brand-600">€&nbsp;{vanafPerMaand} per&nbsp;maand</span> <span class="text-2xl font-medium text-ink-soft md:text-3xl">excl. btw</span>
+      </h1>
+
+      <p class="max-w-2xl text-lg leading-relaxed text-ink-soft">
+        Verzamel automatisch meer reviews, reageer met hulp van AI en zie al je reviewplatformen in één dashboard. Je kiest
+        alleen hoe lang je vooruitbetaalt, en langer zit je niet vast. Daarna verlengt het met dezelfde periode, tenzij je
+        30 dagen vooraf opzegt. Inclusief een gratis welkomstpakket met NFC-kaarten en totems.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href={`${brand.mainSiteUrl}/plans`} class="btn btn-lg bg-logo text-white hover:bg-brand-500" data-track="aanbod_klik" data-track-plek="hero">Bekijk de prijzen</a>
+        <a href={brand.demoBookingUrl} class="btn btn-secondary btn-lg" data-track="demo_klik" data-track-plek="aanbod">Plan een demo</a>
+      </div>
+    </div>
+
+    <ul class="grid gap-6 md:grid-cols-3">
+      {aanbodPerioden.map((p) => (
+        <li class:list={['relative grid gap-3 rounded-[var(--radius-panel)] border bg-white p-6 pt-8 text-ink', p.uitgelicht ? 'border-transparent ring-2 ring-logo' : 'border-brand-200']}>
+          {p.uitgelicht && <span class="absolute -top-3 right-5 rounded-full bg-logo px-3 py-1 text-xs font-bold tracking-[0.15em] text-white">BESTE KEUZE</span>}
+          <p class="text-sm font-medium text-brand-600">{p.vast}</p>
+          <p class="flex items-end gap-2">
+            <span class="text-5xl font-semibold leading-none tracking-[-0.02em]">€ {p.perMaand}</span>
+            <span class="pb-1 text-sm text-ink-soft">/mnd</span>
+          </p>
+          <p class="text-sm text-ink-soft">{p.label}: € {p.perMaand * p.maanden} per {p.eenheid} vooraf, excl. btw.</p>
+          <p class="border-t border-line pt-3 text-sm text-ink-soft">Gratis: {aanbod.welkomstpakket}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
